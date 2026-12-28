@@ -1,0 +1,28 @@
+name: Daily AI K-Drama Scan
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # 08:00 sáng mỗi ngày (giờ VN)
+  workflow_dispatch:    # Nút bấm chạy thử thủ công
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install google-genai
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/scan_news.py
+      - run: |
+          git config user.name "phimcuamint-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add daily_news.json
+          git diff --staged --quiet || git commit -m "chore: daily AI K-drama update"
+          git push
