@@ -19,7 +19,9 @@ jobs:
       - run: pip install google-genai
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python scripts/scan_news.py
+        run: |
+  python scripts/scan_news.py 2>&1 | tee scan.log
+  cat scan.log >> "$GITHUB_STEP_SUMMARY"
       - run: |
           git config user.name "phimcuamint-bot"
           git config user.email "bot@users.noreply.github.com"
