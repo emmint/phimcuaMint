@@ -2,8 +2,8 @@ name: Daily AI K-Drama Scan
 
 on:
   schedule:
-    - cron: "0 1 * * *" # 08:00 sáng mỗi ngày (giờ VN)
-  workflow_dispatch:    # Nút bấm chạy thử thủ công
+    - cron: "0 1 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,8 +20,11 @@ jobs:
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-  python scripts/scan_news.py 2>&1 | tee scan.log
-  cat scan.log >> "$GITHUB_STEP_SUMMARY"
+          python scripts/scan_news.py > scan.log 2>&1
+          STATUS=$?
+          cat scan.log >> "$GITHUB_STEP_SUMMARY"
+          cat scan.log
+          exit $STATUS
       - run: |
           git config user.name "phimcuamint-bot"
           git config user.email "bot@users.noreply.github.com"
