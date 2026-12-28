@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BlueReel — Theo dõi phim của 4 chị diễn viên Hàn</title>
+  <title>phimcuaMint — Theo dõi phim của 4 chị diễn viên Hàn</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -96,7 +96,7 @@
         <div class="space-y-3 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/85 border border-blue-200 text-xs font-semibold text-blue-700 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
-            BlueReel Personal Tracker • Dữ liệu kiểm chứng đến 28/12/2026
+            phimcuaMint • emmint.github.io • Dữ liệu đến 28/12/2026
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
             Góc theo dõi phim của <span class="text-blue-700">4 chị diễn viên</span>
@@ -156,7 +156,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <label class="text-xs font-medium text-slate-500">Sắp xếp:</label>
               <select id="sortSelect" class="px-3 py-2 rounded-xl bg-sky-50/80 border border-blue-100 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:border-blue-400">
-                <option value="newest">Mới nhất / Sắp tới trước</option>
+                <option value="newest">Ưu tiên Vai chính → phụ (mới nhất)</option>
                 <option value="upcoming">Ưu tiên phim sắp chiếu</option>
                 <option value="title">Tên phim A → Z</option>
               </select>
@@ -185,6 +185,14 @@
               <button type="button" data-watched="all" class="pill-btn watched-pill active px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Tất cả</button>
               <button type="button" data-watched="watched" class="pill-btn watched-pill px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Đã coi</button>
               <button type="button" data-watched="unwatched" class="pill-btn watched-pill px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Chưa coi</button>
+              <button type="button" data-watched="skip" class="pill-btn watched-pill px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Không coi</button>
+              <button type="button" data-watched="unavailable" class="pill-btn watched-pill px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Không có phim</button>
+
+              <span class="text-xs font-semibold text-slate-500 ml-0 sm:ml-3 mr-1">Vai:</span>
+              <button type="button" data-role="all" class="pill-btn role-pill active px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Tất cả</button>
+              <button type="button" data-role="main" class="pill-btn role-pill px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Vai chính</button>
+              <button type="button" data-role="support" class="pill-btn role-pill px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Vai phụ</button>
+              <button type="button" data-role="cameo" class="pill-btn role-pill px-3 py-1 rounded-full border border-blue-200 text-xs font-semibold bg-white text-slate-600">Khách mời</button>
             </div>
           </div>
         </div>
@@ -388,7 +396,7 @@
         koName: '고민시',
         initials: 'GMS',
         gradient: 'from-cyan-400 to-sky-600',
-        note: 'Biến hóa đa dạng từ hài lãng mạn (Tastefully Yours) đến kinh dị kỳ ảo (Dead-End Job).'
+        note: 'Tổng hợp đầy đủ 15 phim từ Live, Sát Thủ Nhân Tạo, Tuổi Trẻ Của Tháng 5, Sweet Home 1–3, Rừng Không Tiếng đến Dead-End Job.'
       },
       {
         id: 'lim-ji-yeon',
@@ -410,368 +418,1645 @@
 
     const INITIAL_FILMS = [
       {
-        id: 'gyj-moving-s2',
-        actressId: 'go-youn-jung',
-        title: 'Moving Season 2',
-        koTitle: '무빙 시즌 2',
-        type: 'Phim bộ (Series)',
-        year: 2027,
-        sortKey: '2027-07-01',
-        status: 'upcoming',
-        statusLabel: 'Sắp ra mắt • Đã xác nhận',
-        netflix: 'no',
-        netflixNote: 'Độc quyền trên Disney+ (không phát hành trên Netflix).',
-        network: 'Disney+',
-        episodes: 'Chưa công bố',
-        schedule: 'Dự kiến phát hành năm 2027 (chưa chốt ngày cụ thể)',
-        role: 'Jang Hui-soo',
-        genre: 'Hành động, Siêu nhiên, Giả tưởng',
-        director: 'Kim Sung-hoon',
-        coStars: 'Chae Won-been (mới gia nhập dàn cast tháng 06/2026)',
-        summary: 'Phần tiếp theo được mong đợi của bom tấn siêu năng lực Moving, do đạo diễn Kim Sung-hoon cầm trịch.'
+            "id": "gyj-moving-s2",
+            "actressId": "go-youn-jung",
+            "title": "Moving Season 2",
+            "viTitle": "Đội Thiếu Niên Siêu Đẳng (Mùa 2)",
+            "koTitle": "무빙 시즌 2",
+            "type": "Phim bộ (Series)",
+            "year": 2027,
+            "sortKey": "2027-07-01",
+            "status": "upcoming",
+            "statusLabel": "Sắp ra mắt • Đã xác nhận",
+            "roleType": "main",
+            "role": "Jang Hui-soo",
+            "netflix": "no",
+            "netflixNote": "Độc quyền trên Disney+ (không phát hành trên Netflix).",
+            "network": "Disney+",
+            "episodes": "Chưa công bố",
+            "schedule": "Dự kiến phát hành năm 2027 (chưa chốt ngày)",
+            "genre": "Hành động, Siêu nhiên, Giả tưởng",
+            "director": "Kim Sung-hoon",
+            "coStars": "Chae Won-been (gia nhập tháng 06/2026)",
+            "summary": "Phần tiếp theo của bom tấn siêu năng lực Moving trên Disney+."
       },
       {
-        id: 'gyj-nambeol',
-        actressId: 'go-youn-jung',
-        title: 'Nambeol',
-        koTitle: '남벌',
-        type: 'Phim điện ảnh (Movie)',
-        year: 2027,
-        sortKey: '2027-04-01',
-        status: 'upcoming',
-        statusLabel: 'Tiền kỳ • Đã xác nhận',
-        netflix: 'no',
-        netflixNote: 'Dự án phim điện ảnh chiếu rạp (chưa có thông tin phát hành Netflix).',
-        network: 'Hive Media Corp (Chiếu rạp)',
-        episodes: '1 phim điện ảnh',
-        schedule: 'Xác nhận tháng 07/2026; mục tiêu bấm máy nửa cuối năm 2026',
-        role: 'Vai chính',
-        genre: 'Cổ trang, Hành động',
-        director: 'Đang cập nhật',
-        coStars: 'Lee Byung-hun',
-        summary: 'Tác phẩm điện ảnh hành động cổ trang đánh dấu màn kết hợp giữa Go Youn Jung và Lee Byung-hun.'
+            "id": "gyj-nambeol",
+            "actressId": "go-youn-jung",
+            "title": "Nambeol",
+            "viTitle": "Nam Phạt",
+            "koTitle": "남벌",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2027,
+            "sortKey": "2027-04-01",
+            "status": "upcoming",
+            "statusLabel": "Tiền kỳ • Đã xác nhận",
+            "roleType": "main",
+            "role": "Ae-ryeong",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp (chưa có thông tin Netflix).",
+            "network": "Hive Media Corp (Chiếu rạp)",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Xác nhận tháng 07/2026 • Bấm máy nửa cuối 2026",
+            "genre": "Cổ trang, Hành động",
+            "director": "Đang cập nhật",
+            "coStars": "Lee Byung-hun",
+            "summary": "Phim điện ảnh cổ trang hành động kết hợp cùng Lee Byung-hun."
       },
       {
-        id: 'gyj-we-are-all-trying-here',
-        actressId: 'go-youn-jung',
-        title: 'We Are All Trying Here',
-        koTitle: '모두가 자신의 무가치함과 싸우고 있다',
-        type: 'Phim bộ (Series)',
-        year: 2026,
-        sortKey: '2026-04-18',
-        status: 'released',
-        statusLabel: 'Đã phát sóng (Hoàn thành)',
-        netflix: 'yes',
-        netflixNote: 'Có phát hành trên Netflix song song với JTBC.',
-        network: 'JTBC & Netflix',
-        episodes: '12 tập (~70 phút/tập)',
-        schedule: '18/04/2026 – 24/05/2026 (Thứ Bảy & Chủ Nhật)',
-        role: 'Byeon Eun-a (nhà sản xuất tại Choi Film)',
-        genre: 'Tâm lý, Đời thường',
-        director: 'Cha Young-hoon • Biên kịch: Park Haw-young',
-        coStars: 'Koo Kyo-hwan, Oh Jung-se, Kang Mal-geum, Park Hae-joon',
-        summary: 'Xoay quanh những người làm phim đang vật lộn với cảm giác tự ti và áp lực sáng tạo; nhân vật của Go Youn Jung nổi tiếng với biệt danh "The Ax" nhờ khả năng nhận xét kịch bản sắc bén.'
+            "id": "gyj-we-are-all-trying-here",
+            "actressId": "go-youn-jung",
+            "title": "We Are All Trying Here",
+            "viTitle": "Cuộc Chiến Trong Chúng Ta",
+            "koTitle": "모두가 자신의 무가치함과 싸우고 있다",
+            "type": "Phim bộ (Series)",
+            "year": 2026,
+            "sortKey": "2026-04-18",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Byeon Eun-a",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix song song với JTBC.",
+            "network": "JTBC & Netflix",
+            "episodes": "12 tập (~70 phút/tập)",
+            "schedule": "18/04/2026 – 24/05/2026 (T7 & CN)",
+            "genre": "Tâm lý, Đời thường",
+            "director": "Cha Young-hoon",
+            "coStars": "Koo Kyo-hwan, Oh Jung-se, Park Hae-joon",
+            "summary": "Chuyện nghề và áp lực sáng tạo của nhà sản xuất phim Byeon Eun-a tại Choi Film."
       },
       {
-        id: 'gyj-can-this-love-be-translated',
-        actressId: 'go-youn-jung',
-        title: 'Can This Love Be Translated?',
-        koTitle: '이 사랑 통역 되나요?',
-        type: 'Phim bộ (Series)',
-        year: 2026,
-        sortKey: '2026-01-16',
-        status: 'released',
-        statusLabel: 'Đã phát hành trọn bộ',
-        netflix: 'yes',
-        netflixNote: 'Netflix Original — phát hành độc quyền toàn cầu trên Netflix.',
-        network: 'Netflix',
-        episodes: '12 tập (56–82 phút/tập)',
-        schedule: 'Phát hành trọn bộ ngày 16/01/2026',
-        role: 'Cha Mu-hee (ngôi sao nổi tiếng)',
-        genre: 'Hài lãng mạn',
-        director: 'Yoo Young-eun • Biên kịch: Chị em nhà Hong',
-        coStars: 'Kim Seon-ho, Sota Fukushi, Lee E-dam, Choi Woo-sung',
-        summary: 'Chuyện tình hài lãng mạn giữa chàng phiên dịch viên đa ngôn ngữ Joo Ho-jin và nữ minh tinh toàn cầu Cha Mu-hee, quay tại Hàn Quốc, Nhật Bản, Canada và Ý.'
+            "id": "gyj-can-this-love-be-translated",
+            "actressId": "go-youn-jung",
+            "title": "Can This Love Be Translated?",
+            "viTitle": "Tiếng Yêu Này, Anh Dịch Được Không?",
+            "koTitle": "이 사랑 통역 되나요?",
+            "type": "Phim bộ (Series)",
+            "year": 2026,
+            "sortKey": "2026-01-16",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Cha Mu-hee / Do Ra-mi",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — độc quyền toàn cầu.",
+            "network": "Netflix",
+            "episodes": "12 tập (56–82 phút/tập)",
+            "schedule": "Phát hành trọn bộ ngày 16/01/2026",
+            "genre": "Hài lãng mạn",
+            "director": "Yoo Young-eun • Chị em nhà Hong",
+            "coStars": "Kim Seon-ho, Sota Fukushi, Lee E-dam",
+            "summary": "Chuyện tình giữa phiên dịch viên đa ngôn ngữ và nữ minh tinh toàn cầu."
       },
       {
-        id: 'gyj-resident-playbook',
-        actressId: 'go-youn-jung',
-        title: 'Resident Playbook',
-        koTitle: '언젠가는 슬기로울 전공의생활',
-        type: 'Phim bộ (Series)',
-        year: 2025,
-        sortKey: '2025-04-12',
-        status: 'released',
-        statusLabel: 'Đã phát hành trọn bộ',
-        netflix: 'yes',
-        netflixNote: 'Có sẵn trọn bộ 12 tập trên Netflix.',
-        network: 'Netflix / tvN',
-        episodes: '12 tập (~75–90 phút/tập)',
-        schedule: 'Khởi chiếu từ ngày 12/04/2025',
-        role: 'Oh Yi-young (bác sĩ nội trú năm nhất)',
-        genre: 'Y khoa, Tâm lý, Đời sống',
-        director: 'Lee Min-soo • Sáng tạo: Shin Won-ho, Lee Woo-jung',
-        coStars: 'Shin Si-a, Kang You-seok, Han Ye-ji, Jung Joon-won',
-        summary: 'Ngoại truyện của Hospital Playlist, theo chân nhóm bác sĩ nội trú năm nhất khoa sản phụ khoa tại Trung tâm Y tế Yulje.'
+            "id": "gyj-resident-playbook",
+            "actressId": "go-youn-jung",
+            "title": "Resident Playbook",
+            "viTitle": "Chuyện Đời Bác Sĩ Nội Trú",
+            "koTitle": "언젠가는 슬기로울 전공의생활",
+            "type": "Phim bộ (Series)",
+            "year": 2025,
+            "sortKey": "2025-04-12",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Oh Yi-young",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trọn bộ 12 tập trên Netflix.",
+            "network": "tvN & Netflix",
+            "episodes": "12 tập",
+            "schedule": "Khởi chiếu 12/04/2025",
+            "genre": "Y khoa, Tâm lý, Đời sống",
+            "director": "Lee Min-soo • Shin Won-ho",
+            "coStars": "Shin Si-a, Kang You-seok, Han Ye-ji, Jung Joon-won",
+            "summary": "Ngoại truyện của Hospital Playlist về nhóm bác sĩ nội trú năm nhất khoa sản phụ khoa."
       },
       {
-        id: 'gms-dead-end-job',
-        actressId: 'go-min-si',
-        title: 'Dead-End Job',
-        koTitle: '꿀알바',
-        type: 'Phim bộ (Series)',
-        year: 2026,
-        sortKey: '2026-10-30',
-        status: 'released',
-        statusLabel: 'Đã phát hành trọn bộ',
-        netflix: 'yes',
-        netflixNote: 'Netflix Original — phát hành toàn cầu trên Netflix.',
-        network: 'Netflix',
-        episodes: '8 tập (33–44 phút/tập)',
-        schedule: 'Công chiếu LHP Busan 07/10/2026 • Lên sóng Netflix 30/10/2026',
-        role: 'Eum Yeon-joo',
-        genre: 'Bí ẩn, Kinh dị, Giả tưởng, Hài đen',
-        director: 'Kim Da-min • Sáng tạo: Han Jun-hee',
-        coStars: 'Lee Jae-wook, Kim Min-ha, Lee Hee-joon',
-        summary: 'Chuyển thể từ tác phẩm về những quy tắc kỳ quái của cửa hàng tiện lợi, kết hợp màu sắc kinh dị bí ẩn và hài hước đen tối.'
+            "id": "gyj-light-shop",
+            "actressId": "go-youn-jung",
+            "title": "Light Shop",
+            "viTitle": "Cửa Hàng Ánh Sáng",
+            "koTitle": "조명가게",
+            "type": "Phim bộ (Series)",
+            "year": 2024,
+            "sortKey": "2024-12-04",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "cameo",
+            "role": "Jang Hui-soo (tập 8)",
+            "netflix": "no",
+            "netflixNote": "Độc quyền trên Disney+.",
+            "network": "Disney+",
+            "episodes": "8 tập (xuất hiện tập 8)",
+            "schedule": "Tháng 12/2024",
+            "genre": "Bí ẩn, Siêu nhiên",
+            "director": "Kim Hee-won",
+            "coStars": "Ju Ji-hoon, Park Bo-young",
+            "summary": "Màn xuất hiện khách mời kết nối trực tiếp với vũ trụ Moving."
       },
       {
-        id: 'gms-moral-family',
-        actressId: 'go-min-si',
-        title: 'Moral Family',
-        koTitle: '모럴패밀리',
-        type: 'Phim điện ảnh (Movie)',
-        year: 2026,
-        sortKey: '2026-09-15',
-        status: 'upcoming',
-        statusLabel: 'Đang sản xuất • Đã xác nhận',
-        netflix: 'no',
-        netflixNote: 'Phim điện ảnh chiếu rạp (chưa có thông tin phát hành Netflix).',
-        network: 'Chiếu rạp (Đang sản xuất)',
-        episodes: '1 phim điện ảnh',
-        schedule: 'Xác nhận ngày 13/01/2026 • Chưa chốt ngày ra rạp',
-        role: 'Kim Seon-ji (vai chính)',
-        genre: 'Chính kịch, Gia đình',
-        director: 'Lee Seung-won',
-        coStars: 'Đang cập nhật',
-        summary: 'Đánh dấu sự trở lại màn ảnh rộng ở vai chính đầu tiên của Go Min Si kể từ Smugglers (2023).'
+            "id": "gyj-deaths-game",
+            "actressId": "go-youn-jung",
+            "title": "Death's Game",
+            "viTitle": "Trò Chơi Tử Thần",
+            "koTitle": "이재, 곧 죽습니다",
+            "type": "Phim bộ (Series)",
+            "year": 2023,
+            "sortKey": "2023-12-15",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Lee Ji-su",
+            "netflix": "no",
+            "netflixNote": "Phát hành trên TVING / Amazon Prime Video.",
+            "network": "TVING & Prime Video",
+            "episodes": "8 tập",
+            "schedule": "12/2023 – 01/2024",
+            "genre": "Giả tưởng, Giật gân, Chính kịch",
+            "director": "Ha Byung-hoon",
+            "coStars": "Seo In-guk, Park So-dam, Lee Do-hyun",
+            "summary": "Xuất hiện đặc biệt trong vai bạn gái của nhân vật chính Choi Yi-jae."
       },
       {
-        id: 'gms-tastefully-yours',
-        actressId: 'go-min-si',
-        title: 'Tastefully Yours',
-        koTitle: '당신의 맛',
-        type: 'Phim bộ (Series)',
-        year: 2025,
-        sortKey: '2025-05-12',
-        status: 'released',
-        statusLabel: 'Đã phát sóng (Hoàn thành)',
-        netflix: 'yes',
-        netflixNote: 'Có trên Netflix tại một số khu vực (song song ENA / Genie TV).',
-        network: 'ENA, Genie TV & Netflix',
-        episodes: '10 tập (~60 phút/tập)',
-        schedule: '12/05/2025 – 10/06/2025 (Thứ Hai & Thứ Ba, 22:00 KST)',
-        role: 'Mo Yeon-joo',
-        genre: 'Hài lãng mạn, Ẩm thực',
-        director: 'Park Dan-hee • Sáng tạo: Han Jun-hee',
-        coStars: 'Kang Ha-neul, Kim Shin-rok, Yoo Su-bin',
-        summary: 'Câu chuyện tình yêu và đam mê ẩm thực giữa cặp đôi trái ngược tính cách do Go Min Si và Kang Ha-neul đóng chính.'
+            "id": "gyj-moving",
+            "actressId": "go-youn-jung",
+            "title": "Moving",
+            "viTitle": "Đội Thiếu Niên Siêu Đẳng",
+            "koTitle": "무빙",
+            "type": "Phim bộ (Series)",
+            "year": 2023,
+            "sortKey": "2023-08-09",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Jang Hui-soo",
+            "netflix": "no",
+            "netflixNote": "Độc quyền trên Disney+ (không có trên Netflix).",
+            "network": "Disney+",
+            "episodes": "20 tập",
+            "schedule": "Khởi chiếu 09/08/2023",
+            "genre": "Hành động, Siêu nhiên, Chính kịch",
+            "director": "Park In-je",
+            "coStars": "Ryu Seung-ryong, Han Hyo-joo, Jo In-sung, Lee Jung-ha",
+            "summary": "Vai diễn bứt phá giúp Go Youn Jung thắng giải Nữ diễn viên mới tại Blue Dragon Series Awards 2024."
       },
       {
-        id: 'gms-world-of-love',
-        actressId: 'go-min-si',
-        title: 'The World of Love',
-        koTitle: '세계의 주인',
-        type: 'Phim điện ảnh (Movie)',
-        year: 2025,
-        sortKey: '2025-02-01',
-        status: 'released',
-        statusLabel: 'Đã phát hành',
-        netflix: 'no',
-        netflixNote: 'Phim điện ảnh (chưa có thông tin phát hành trên Netflix).',
-        network: 'Chiếu rạp',
-        episodes: '1 phim điện ảnh',
-        schedule: 'Ra mắt năm 2025',
-        role: 'Han Mi-do (vai phụ)',
-        genre: 'Chính kịch',
-        director: 'Đang cập nhật',
-        coStars: 'Đang cập nhật',
-        summary: 'Bộ phim điện ảnh nhận được nhiều lời khen ngợi từ giới phê bình trong năm 2025.'
+            "id": "gyj-alchemy-of-souls",
+            "actressId": "go-youn-jung",
+            "title": "Alchemy of Souls (P1 & P2)",
+            "viTitle": "Hoàn Hồn: Ánh Sáng Và Bóng Tối",
+            "koTitle": "환혼",
+            "type": "Phim bộ (Series)",
+            "year": 2022,
+            "sortKey": "2022-12-10",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Nak-su (P1 khách mời) / Jin Bu-yeon (P2 chính)",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trọn bộ 2 phần trên Netflix.",
+            "network": "tvN & Netflix",
+            "episodes": "P1: 20 tập • P2: 10 tập",
+            "schedule": "P1: 18/06/2022 • P2: 10/12/2022",
+            "genre": "Cổ trang, Kỳ ảo, Hành động, Lãng mạn",
+            "director": "Park Joon-hwa • Chị em nhà Hong",
+            "coStars": "Lee Jae-wook, Hwang Min-hyun, Shin Seung-ho",
+            "summary": "Khách mời ấn tượng ở phần 1 và trở lại làm nữ chính phần 2."
       },
       {
-        id: 'ljy-alike',
-        actressId: 'lim-ji-yeon',
-        title: 'Alike (tên dự kiến)',
-        koTitle: '얼라이크',
-        type: 'Phim bộ (Series)',
-        year: 2027,
-        sortKey: '2027-08-15',
-        status: 'upcoming',
-        statusLabel: 'Sắp ra mắt • Đã xác nhận (Mới nhất)',
-        netflix: 'tbd',
-        netflixNote: 'Chưa xác định nền tảng OTT quốc tế (tvN vừa công bố lineup 2027 ngày 24/12/2026).',
-        network: 'tvN',
-        episodes: 'Chưa công bố',
-        schedule: 'Dự kiến phát sóng nửa cuối năm 2027',
-        role: 'Đảm nhận hai vai diễn song song',
-        genre: 'Tâm lý, Báo thù, Giật gân',
-        director: 'Noh Young-seop • Biên kịch: Kim In-young',
-        coStars: 'Wi Ha-joon',
-        summary: 'Người phụ nữ có cuộc đời bị hủy hoại vì ngoại hình quá giống một người khác quyết định dùng chính sự tương đồng đó làm vũ khí báo thù.'
+            "id": "gyj-hunt",
+            "actressId": "go-youn-jung",
+            "title": "Hunt",
+            "viTitle": "Săn Lùng",
+            "koTitle": "헌트",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2022,
+            "sortKey": "2022-08-10",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Jo Yoo-jeong",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp (không phải Netflix Original).",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh (~125 phút)",
+            "schedule": "Năm 2022",
+            "genre": "Hành động, Gián điệp, Giật gân",
+            "director": "Lee Jung-jae",
+            "coStars": "Lee Jung-jae, Jung Woo-sung, Jeon Hye-jin",
+            "summary": "Phim điện ảnh đầu tay giúp cô nhận đề cử Nữ diễn viên mới tại Baeksang & Rồng Xanh."
       },
       {
-        id: 'ljy-my-royal-nemesis',
-        actressId: 'lim-ji-yeon',
-        title: 'My Royal Nemesis',
-        koTitle: '마이 로열 네메시스',
-        type: 'Phim bộ (Series)',
-        year: 2026,
-        sortKey: '2026-05-08',
-        status: 'released',
-        statusLabel: 'Đã phát sóng (Hoàn thành)',
-        netflix: 'yes',
-        netflixNote: 'Có phát hành trực tuyến đầy đủ trên Netflix.',
-        network: 'SBS & Netflix',
-        episodes: '14 tập',
-        schedule: '08/05/2026 – 20/06/2026 (Thứ Sáu & Thứ Bảy, 21:50 KST)',
-        role: 'Shin Seo-ri / Kang Dan-shim',
-        genre: 'Hài lãng mạn, Xuyên không, Giả tưởng',
-        director: 'SBS Drama',
-        coStars: 'Heo Nam-jun, Jang Seung-jo, Kim Min-seok, Lee Se-hee',
-        summary: 'Một ác nữ thời Joseon đối mặt án tử bất ngờ tỉnh dậy ở Seoul hiện đại và vướng vào mối quan hệ oan gia với người thừa kế tập đoàn lạnh lùng.'
+            "id": "gyj-rookie-cops",
+            "actressId": "go-youn-jung",
+            "title": "Rookie Cops",
+            "viTitle": "Cảnh Sát Tập Sự",
+            "koTitle": "너와 나의 경찰수업",
+            "type": "Phim bộ (Series)",
+            "year": 2022,
+            "sortKey": "2022-01-26",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "cameo",
+            "role": "Ảnh đại diện xem mắt (tập 4)",
+            "netflix": "no",
+            "netflixNote": "Độc quyền trên Disney+.",
+            "network": "Disney+",
+            "episodes": "Khách mời tập 4",
+            "schedule": "Đầu năm 2022",
+            "genre": "Thanh xuân, Hài, Lãng mạn",
+            "director": "Kim Byung-soo",
+            "coStars": "Kang Daniel, Chae Soo-bin",
+            "summary": "Xuất hiện thoáng qua qua ảnh đại diện trong tập 4."
       },
       {
-        id: 'ljy-nice-to-not-meet-you',
-        actressId: 'lim-ji-yeon',
-        title: 'Nice to Not Meet You',
-        koTitle: '얄미운 사랑',
-        type: 'Phim bộ (Series)',
-        year: 2025,
-        sortKey: '2025-11-03',
-        status: 'released',
-        statusLabel: 'Đã phát sóng (Hoàn thành)',
-        netflix: 'no',
-        netflixNote: 'Không có trên Netflix — phát hành trực tuyến trên Amazon Prime Video.',
-        network: 'tvN & Prime Video',
-        episodes: '16 tập (~62 phút/tập)',
-        schedule: 'Khởi chiếu 03/11/2025 (Thứ Hai & Thứ Ba, 20:50 KST)',
-        role: 'Wi Jeong-sin (phóng viên giải trí)',
-        genre: 'Hài lãng mạn',
-        director: 'Kim Ga-ram • Biên kịch: Jung Yeo-rang',
-        coStars: 'Lee Jung-jae, Kim Ji-hoon, Seo Ji-hye',
-        summary: 'Màn đấu khẩu oan gia giữa nữ phóng viên chính trị bị điều chuyển sang mảng giải trí và nam tài tử bị đóng khung vai cảnh sát.'
+            "id": "gyj-law-school",
+            "actressId": "go-youn-jung",
+            "title": "Law School",
+            "viTitle": "Trường Luật",
+            "koTitle": "로스쿨",
+            "type": "Phim bộ (Series)",
+            "year": 2021,
+            "sortKey": "2021-04-14",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "support",
+            "role": "Jeon Ye-seul",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trên Netflix.",
+            "network": "JTBC & Netflix",
+            "episodes": "16 tập",
+            "schedule": "Tháng 04 – 06/2021",
+            "genre": "Pháp luật, Bí ẩn, Tâm lý",
+            "director": "Kim Sok-yun",
+            "coStars": "Kim Myung-min, Kim Bum, Ryu Hye-young",
+            "summary": "Sinh viên trường luật đối mặt vụ án rúng động và góc khuất bạo lực."
       },
       {
-        id: 'ljy-tale-of-lady-ok',
-        actressId: 'lim-ji-yeon',
-        title: 'The Tale of Lady Ok',
-        koTitle: '옥씨부인전',
-        type: 'Phim bộ (Series)',
-        year: 2024,
-        sortKey: '2024-12-01',
-        status: 'released',
-        statusLabel: 'Đã phát hành trọn bộ',
-        netflix: 'yes',
-        netflixNote: 'Có sẵn trên Netflix Việt Nam.',
-        network: 'Netflix',
-        episodes: 'Phim bộ giới hạn (Limited Series)',
-        schedule: 'Phát hành từ tháng 12/2024',
-        role: 'Goo-deok / Ok Tae-young',
-        genre: 'Cổ trang, Lãng mạn, Pháp đình',
-        director: 'Jin Hyuk • Biên kịch: Park Ji-sook',
-        coStars: 'Choo Young-woo, Kim Jae-won',
-        summary: 'Hành trình trốn chạy khỏi thân phận nô lệ và sống dưới tên họ giả của Ok Tae-young, nơi cô gặp người kể chuyện sẵn sàng đánh đổi tất cả vì mình.'
+            "id": "gyj-sweet-home",
+            "actressId": "go-youn-jung",
+            "title": "Sweet Home (S1–S3)",
+            "viTitle": "Thế Giới Ma Quái (S1 chính/phụ, S2–3 cameo)",
+            "koTitle": "스위트홈",
+            "type": "Phim bộ (Series)",
+            "year": 2020,
+            "sortKey": "2020-12-18",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Park Yu-ri (nữ điều dưỡng)",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — trọn bộ trên Netflix.",
+            "network": "Netflix",
+            "episodes": "Mùa 1: vai phụ • Mùa 2–3: khách mời",
+            "schedule": "Mùa 1: 18/12/2020 • Mùa 2: 2023 • Mùa 3: 2024",
+            "genre": "Kinh dị, Sinh tồn, Hành động",
+            "director": "Lee Eung-bok",
+            "coStars": "Song Kang, Lee Jin-wook, Go Min Si, Lee Do-hyun",
+            "summary": "Nhân vật Park Yu-ri mạnh mẽ sử dụng nỏ bảo vệ cư dân tòa nhà Green Home."
       },
       {
-        id: 'shs-love-oclock',
-        actressId: 'shin-hae-sun',
-        title: "Love O'Clock",
-        koTitle: '24분의 1 로맨스',
-        type: 'Phim bộ (Series)',
-        year: 2027,
-        sortKey: '2027-06-15',
-        status: 'upcoming',
-        statusLabel: 'Đang quay • Đã xác nhận',
-        netflix: 'yes',
-        netflixNote: 'Netflix Original — đã được Netflix xác nhận sản xuất ngày 10/02/2026.',
-        network: 'Netflix',
-        episodes: 'Chưa công bố',
-        schedule: 'Dự kiến phát hành năm 2027 (chưa chốt ngày cụ thể)',
-        role: 'Cha Ju-an',
-        genre: 'Hài lãng mạn, Hoán đổi thân xác',
-        director: 'Đang cập nhật • Biên kịch: Han Sul-hee, Hong Bo-hee',
-        coStars: 'Na In-woo, Yoon Kyun-sang, Lee Ju-woo',
-        summary: 'Chuyển thể từ webtoon Kakao "24bunui 1 Romance", tái hợp cặp đôi Shin Hae Sun và Na In-woo sau Mr. Queen.'
+            "id": "gyj-school-nurse-files",
+            "actressId": "go-youn-jung",
+            "title": "The School Nurse Files",
+            "viTitle": "Nữ Y Tá Can Trường",
+            "koTitle": "보건교사 안은영",
+            "type": "Phim bộ (Series)",
+            "year": 2020,
+            "sortKey": "2020-09-25",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "cameo",
+            "role": "Choi Yoo-jin",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original.",
+            "network": "Netflix",
+            "episodes": "6 tập",
+            "schedule": "Tháng 09/2020",
+            "genre": "Kỳ ảo, Hài hước",
+            "director": "Lee Kyoung-mi",
+            "coStars": "Jung Yu-mi, Nam Joo-hyuk",
+            "summary": "Vai phụ nhỏ/khách mời thời đầu sự nghiệp của Go Youn Jung."
       },
       {
-        id: 'shs-dash',
-        actressId: 'shin-hae-sun',
-        title: 'Dash (tên tạm thời)',
-        koTitle: '대시 (가제)',
-        type: 'Phim bộ (Series)',
-        year: 2027,
-        sortKey: '2027-05-01',
-        status: 'upcoming',
-        statusLabel: 'Sắp ra mắt • Đã xác nhận',
-        netflix: 'tbd',
-        netflixNote: 'Chưa công bố nền tảng phát hành quốc tế (SBS công bố ngày 01/06/2026).',
-        network: 'SBS',
-        episodes: 'Chưa công bố',
-        schedule: 'Dự kiến phát sóng năm 2027',
-        role: 'Min Hwa-young (công tố viên)',
-        genre: 'Bí ẩn, Giật gân, Lãng mạn',
-        director: 'SBS Drama',
-        coStars: 'Kim Jun-han, Park Bo-kyung',
-        summary: 'Đánh dấu lần trở lại SBS sau 9 năm của Shin Hae Sun; cô vào vai nữ công tố viên kiên quyết truy tìm sự thật khi chồng bất ngờ trở thành nghi phạm giết người.'
+            "id": "gyj-he-is-psychometric",
+            "actressId": "go-youn-jung",
+            "title": "He Is Psychometric",
+            "viTitle": "Chàng Trai Ngoại Cảm",
+            "koTitle": "사이코메트리 그녀석",
+            "type": "Phim bộ (Series)",
+            "year": 2019,
+            "sortKey": "2019-03-11",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Kim So-hyun",
+            "netflix": "no",
+            "netflixNote": "Không phải Netflix Original (tvN).",
+            "network": "tvN",
+            "episodes": "16 tập",
+            "schedule": "Tháng 03 – 04/2019",
+            "genre": "Tâm lý, Kỳ ảo, Lãng mạn",
+            "director": "Kim Byung-soo",
+            "coStars": "Park Jin-young, Shin Ye-eun",
+            "summary": "Tác phẩm truyền hình ra mắt (debut) của Go Youn Jung."
       },
       {
-        id: 'shs-filing-for-love',
-        actressId: 'shin-hae-sun',
-        title: 'Filing for Love',
-        koTitle: '은밀한 감사',
-        type: 'Phim bộ (Series)',
-        year: 2026,
-        sortKey: '2026-04-25',
-        status: 'released',
-        statusLabel: 'Đã phát sóng (Hoàn thành)',
-        netflix: 'no',
-        netflixNote: 'Không có trên Netflix — phát hành trên Amazon Prime Video & Rakuten Viki.',
-        network: 'tvN, Prime Video & Viki',
-        episodes: '12 tập (~60 phút/tập)',
-        schedule: '25/04/2026 – 31/05/2026 (Thứ Bảy & Chủ Nhật, 21:10 KST)',
-        role: 'Joo In-ah (trưởng phòng kiểm toán)',
-        genre: 'Hài công sở, Tâm lý, Lãng mạn',
-        director: 'Lee So-hyun • Sáng tạo: Yang Hee-seung',
-        coStars: 'Gong Myung, Kim Jae-wook, Hong Hwa-yeon',
-        summary: 'Trưởng phòng kiểm toán mang bí mật Joo In-ah và cựu nhân viên xuất sắc bị giáng chức Noh Ki-jun cùng điều tra những bê bối công sở rắc rối nhất tại Haemu Group.'
+            "id": "gms-dead-end-job",
+            "actressId": "go-min-si",
+            "title": "Dead-End Job",
+            "viTitle": "Việc Làm Béo Bở (Honey Part-Time Job)",
+            "koTitle": "꿀알바",
+            "type": "Phim bộ (Series)",
+            "year": 2026,
+            "sortKey": "2026-10-30",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Eum Yeon-joo",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — phát hành toàn cầu.",
+            "network": "Netflix",
+            "episodes": "8 tập (33–44 phút/tập)",
+            "schedule": "BIFF 07/10/2026 • Netflix 30/10/2026",
+            "genre": "Bí ẩn, Kinh dị, Giả tưởng, Hài đen",
+            "director": "Kim Da-min • Han Jun-hee",
+            "coStars": "Lee Jae-wook, Kim Min-ha, Lee Hee-joon",
+            "summary": "Phim kinh dị kỳ ảo về những quy tắc kỳ quái của cửa hàng tiện lợi."
       },
       {
-        id: 'shs-art-of-sarah',
-        actressId: 'shin-hae-sun',
-        title: 'The Art of Sarah',
-        koTitle: '레이디 두아',
-        type: 'Phim bộ (Series)',
-        year: 2026,
-        sortKey: '2026-02-13',
-        status: 'released',
-        statusLabel: 'Đã phát hành trọn bộ',
-        netflix: 'yes',
-        netflixNote: 'Netflix Original — phát hành độc quyền toàn cầu trên Netflix.',
-        network: 'Netflix',
-        episodes: '8 tập (39–51 phút/tập)',
-        schedule: 'Phát hành trọn bộ ngày 13/02/2026',
-        role: 'Sarah Kim',
-        genre: 'Bí ẩn, Giật gân',
-        director: 'Kim Jin-min • Biên kịch: Chu Song-yeon',
-        coStars: 'Lee Joon-hyuk',
-        summary: 'Một người phụ nữ sống giữa xa hoa và dối trá cùng vụ án danh tính bí ẩn khiến thám tử Park Mu-gyeong phải lần theo từng mảnh ghép quá khứ.'
+            "id": "gms-moral-family",
+            "actressId": "go-min-si",
+            "title": "Moral Family",
+            "viTitle": "Gia Đình Đạo Đức",
+            "koTitle": "모럴패밀리",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2026,
+            "sortKey": "2026-09-15",
+            "status": "upcoming",
+            "statusLabel": "Đang sản xuất • Đã xác nhận",
+            "roleType": "main",
+            "role": "Kim Seon-ji",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp (chưa có thông tin Netflix).",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Xác nhận 13/01/2026 • Chưa chốt ngày chiếu",
+            "genre": "Chính kịch, Gia đình",
+            "director": "Lee Seung-won",
+            "coStars": "Đang cập nhật",
+            "summary": "Vai chính điện ảnh đầu tiên của Go Min Si kể từ sau Smugglers."
+      },
+      {
+            "id": "gms-tastefully-yours",
+            "actressId": "go-min-si",
+            "title": "Tastefully Yours",
+            "viTitle": "Mỹ Vị Yêu Đương (Hương Vị Của Em)",
+            "koTitle": "당신의 맛",
+            "type": "Phim bộ (Series)",
+            "year": 2025,
+            "sortKey": "2025-05-12",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Mo Yeon-joo",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tại một số khu vực (song song ENA / Genie TV).",
+            "network": "ENA, Genie TV & Netflix",
+            "episodes": "10 tập (~60 phút/tập)",
+            "schedule": "12/05/2025 – 10/06/2025 (T2 & T3, 22:00 KST)",
+            "genre": "Hài lãng mạn, Ẩm thực",
+            "director": "Park Dan-hee • Han Jun-hee",
+            "coStars": "Kang Ha-neul, Kim Shin-rok, Yoo Su-bin",
+            "summary": "Chuyện tình hài hước và đam mê ẩm thực của Go Min Si và Kang Ha-neul."
+      },
+      {
+            "id": "gms-world-of-love",
+            "actressId": "go-min-si",
+            "title": "The World of Love",
+            "viTitle": "Thế Giới Của Tình Yêu",
+            "koTitle": "세계의 주인",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2025,
+            "sortKey": "2025-02-01",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Han Mi-do",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2025",
+            "genre": "Chính kịch",
+            "director": "Đang cập nhật",
+            "coStars": "Đang cập nhật",
+            "summary": "Tác phẩm điện ảnh nhận nhiều lời khen từ giới phê bình."
+      },
+      {
+            "id": "gms-the-frog",
+            "actressId": "go-min-si",
+            "title": "The Frog",
+            "viTitle": "Rừng Không Tiếng",
+            "koTitle": "아무도 없는 숲속에서",
+            "type": "Phim bộ (Series)",
+            "year": 2024,
+            "sortKey": "2024-08-23",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Yoo Seong-a",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — độc quyền toàn cầu.",
+            "network": "Netflix",
+            "episodes": "8 tập (49–68 phút/tập)",
+            "schedule": "Phát hành trọn bộ 23/08/2024 (16:00 KST)",
+            "genre": "Bí ẩn, Giật gân, Tội phạm",
+            "director": "Mo Wan-il • Son Ho-young",
+            "coStars": "Kim Yoon-seok, Yoon Kye-sang, Lee Jung-eun",
+            "summary": "Vai phản diện xuất sắc giúp cô nhận đề cử Nữ chính Baeksang 2025."
+      },
+      {
+            "id": "gms-sweet-home-series",
+            "actressId": "go-min-si",
+            "title": "Sweet Home (S1–S3)",
+            "viTitle": "Thế Giới Ma Quái (Mùa 1–3)",
+            "koTitle": "스위트홈",
+            "type": "Phim bộ (Series)",
+            "year": 2024,
+            "sortKey": "2024-07-19",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn 3 mùa",
+            "roleType": "main",
+            "role": "Lee Eun-yoo",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — trọn 3 mùa trên Netflix.",
+            "network": "Netflix",
+            "episodes": "26 tập (10 + 8 + 8)",
+            "schedule": "M1: 18/12/2020 • M2: 01/12/2023 • M3: 19/07/2024",
+            "genre": "Kinh dị, Sinh tồn, Hành động",
+            "director": "Lee Eung-bok, Park So-hyun",
+            "coStars": "Song Kang, Lee Do-hyun, Lee Jin-wook, Go Youn Jung",
+            "summary": "Nhân vật Lee Eun-yoo gắn liền với sự nghiệp bùng nổ của Go Min Si."
+      },
+      {
+            "id": "gms-smugglers",
+            "actressId": "go-min-si",
+            "title": "Smugglers",
+            "viTitle": "Những Kẻ Buôn Lậu",
+            "koTitle": "밀수",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2023,
+            "sortKey": "2023-07-26",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Go Ok-bun",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp (NEW)",
+            "episodes": "1 phim điện ảnh (129 phút)",
+            "schedule": "Khởi chiếu 26/07/2023",
+            "genre": "Tội phạm, Hành động, Hài",
+            "director": "Ryoo Seung-wan",
+            "coStars": "Kim Hye-soo, Yum Jung-ah, Zo In-sung",
+            "summary": "Giúp Go Min Si thắng Nữ diễn viên mới xuất sắc nhất tại Rồng Xanh 2023."
+      },
+      {
+            "id": "gms-decision-to-leave",
+            "actressId": "go-min-si",
+            "title": "Decision to Leave",
+            "viTitle": "Quyết Tâm Chia Tay",
+            "koTitle": "헤어질 결심",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2022,
+            "sortKey": "2022-06-29",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "cameo",
+            "role": "Nữ pháp sư",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2022",
+            "genre": "Tâm lý, Bí ẩn, Lãng mạn",
+            "director": "Park Chan-wook",
+            "coStars": "Tang Wei, Park Hae-il",
+            "summary": "Vai khách mời nhỏ trong kiệt tác đoạt giải tại LHP Cannes."
+      },
+      {
+            "id": "gms-jirisan",
+            "actressId": "go-min-si",
+            "title": "Jirisan",
+            "viTitle": "Bí Ẩn Núi Jiri",
+            "koTitle": "지리산",
+            "type": "Phim bộ (Series)",
+            "year": 2021,
+            "sortKey": "2021-10-23",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "support",
+            "role": "Lee Da-won (tập 1–9)",
+            "netflix": "no",
+            "netflixNote": "Phát hành trên tvN / iQIYI (không phải Netflix Original).",
+            "network": "tvN & iQIYI",
+            "episodes": "16 tập",
+            "schedule": "Tháng 10 – 12/2021",
+            "genre": "Bí ẩn, Giật gân, Sinh tồn",
+            "director": "Lee Eung-bok",
+            "coStars": "Jun Ji-hyun, Ju Ji-hoon",
+            "summary": "Vai nữ kiểm lâm tân binh nhiệt huyết."
+      },
+      {
+            "id": "gms-youth-of-may",
+            "actressId": "go-min-si",
+            "title": "Youth of May",
+            "viTitle": "Tuổi Trẻ Của Tháng 5",
+            "koTitle": "오월의 청춘",
+            "type": "Phim bộ (Series)",
+            "year": 2021,
+            "sortKey": "2021-05-03",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Kim Myung-hee",
+            "netflix": "no",
+            "netflixNote": "Phim gốc KBS2 / Wavve (không phải Netflix Original).",
+            "network": "KBS2 & Wavve",
+            "episodes": "12 tập (~70 phút/tập)",
+            "schedule": "03/05/2021 – 08/06/2021 (T2 & T3, 21:30 KST)",
+            "genre": "Tình cảm, Tâm lý, Thời kỳ lịch sử",
+            "director": "Song Min-yeob",
+            "coStars": "Lee Do-hyun, Lee Sang-yi, Keum Sae-rok",
+            "summary": "Chuyện tình đẫm nước mắt giữa Go Min Si và Lee Do-hyun tại Gwangju 1980."
+      },
+      {
+            "id": "gms-love-alarm",
+            "actressId": "go-min-si",
+            "title": "Love Alarm (S1 & S2)",
+            "viTitle": "Chuông Báo Tình Yêu (Mùa 1–2)",
+            "koTitle": "좋아하면 울리는",
+            "type": "Phim bộ (Series)",
+            "year": 2021,
+            "sortKey": "2021-03-12",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn 2 mùa",
+            "roleType": "support",
+            "role": "Park Gul-mi",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — trọn bộ trên Netflix.",
+            "network": "Netflix",
+            "episodes": "M1: 8 tập • M2: 6 tập",
+            "schedule": "M1: 2019 • M2: 2021",
+            "genre": "Tình cảm, Thanh xuân",
+            "director": "Lee Na-jung, Kim Jin-woo",
+            "coStars": "Kim So-hyun, Jung Ga-ram, Song Kang",
+            "summary": "Vai cô em họ đanh đá, nổi tiếng và đáng nhớ."
+      },
+      {
+            "id": "gms-secret-boutique",
+            "actressId": "go-min-si",
+            "title": "Secret Boutique",
+            "viTitle": "Cửa Hàng Bí Mật",
+            "koTitle": "시크릿 부티크",
+            "type": "Phim bộ (Series)",
+            "year": 2019,
+            "sortKey": "2019-09-18",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Lee Hyeon-ji",
+            "netflix": "no",
+            "netflixNote": "SBS (không phải Netflix Original).",
+            "network": "SBS",
+            "episodes": "32 tập (35 phút/tập)",
+            "schedule": "Năm 2019",
+            "genre": "Bí ẩn, Tâm lý, Chính trị",
+            "director": "Park Hyeong-gi",
+            "coStars": "Kim Sun-a, Jang Mi-hee",
+            "summary": "Vai diễn giúp Go Min Si thắng Nữ diễn viên mới tại SBS Drama Awards 2019."
+      },
+      {
+            "id": "gms-smile-left-eyes",
+            "actressId": "go-min-si",
+            "title": "The Smile Has Left Your Eyes",
+            "viTitle": "Ánh Cười Chẳng Còn Vương Mắt Em",
+            "koTitle": "하늘에서 내리는 일억개의 별",
+            "type": "Phim bộ (Series)",
+            "year": 2018,
+            "sortKey": "2018-10-03",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "support",
+            "role": "Im Yoo-ri",
+            "netflix": "no",
+            "netflixNote": "tvN (không phải Netflix Original).",
+            "network": "tvN",
+            "episodes": "16 tập",
+            "schedule": "Năm 2018",
+            "genre": "Tâm lý, Bí ẩn, Lãng mạn",
+            "director": "Yoo Je-won",
+            "coStars": "Seo In-guk, Jung So-min",
+            "summary": "Vai cô gái có tâm lý bất ổn luôn dõi theo nam chính."
+      },
+      {
+            "id": "gms-the-witch-1",
+            "actressId": "go-min-si",
+            "title": "The Witch: Part 1. The Subversion",
+            "viTitle": "Sát Thủ Nhân Tạo (Phần 1)",
+            "koTitle": "마녀",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2018,
+            "sortKey": "2018-06-27",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Do Myung-hee",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2018",
+            "genre": "Hành động, Bí ẩn, Khoa học viễn tưởng",
+            "director": "Park Hoon-jung",
+            "coStars": "Kim Da-mi, Choi Woo-shik",
+            "summary": "Vai bạn thân hài hước của Kim Da-mi, nhận đề cử Grand Bell Awards 2018."
+      },
+      {
+            "id": "gms-live",
+            "actressId": "go-min-si",
+            "title": "Live",
+            "viTitle": "Cảnh Sát Tập Sự (Live)",
+            "koTitle": "라이브",
+            "type": "Phim bộ (Series)",
+            "year": 2018,
+            "sortKey": "2018-03-10",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "support",
+            "role": "Oh Song-i",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix (phát hành song song tvN).",
+            "network": "tvN & Netflix",
+            "episodes": "18 tập",
+            "schedule": "Năm 2018",
+            "genre": "Cảnh sát, Đời thường, Chính kịch",
+            "director": "Kim Kyu-tae • Noh Hee-kyung",
+            "coStars": "Jung Yu-mi, Lee Kwang-soo, Bae Seong-woo",
+            "summary": "Vai phụ ấn tượng trong bộ phim đời thường nhân văn về nghề cảnh sát."
+      },
+      {
+            "id": "ljy-alike",
+            "actressId": "lim-ji-yeon",
+            "title": "Alike (tên dự kiến)",
+            "viTitle": "Alike — Bản Sao Báo Thù (tạm dịch)",
+            "koTitle": "얼라이크",
+            "type": "Phim bộ (Series)",
+            "year": 2027,
+            "sortKey": "2027-08-15",
+            "status": "upcoming",
+            "statusLabel": "Sắp ra mắt • Đã xác nhận",
+            "roleType": "main",
+            "role": "Đóng hai vai diễn",
+            "netflix": "tbd",
+            "netflixNote": "Chưa xác định OTT quốc tế (tvN công bố ngày 24/12/2026).",
+            "network": "tvN",
+            "episodes": "Chưa công bố",
+            "schedule": "Dự kiến nửa cuối năm 2027",
+            "genre": "Tâm lý, Báo thù, Giật gân",
+            "director": "Noh Young-seop • Kim In-young",
+            "coStars": "Wi Ha-joon",
+            "summary": "Dùng chính ngoại hình giống người khác để thực hiện kế hoạch trả thù."
+      },
+      {
+            "id": "ljy-my-royal-nemesis",
+            "actressId": "lim-ji-yeon",
+            "title": "My Royal Nemesis",
+            "viTitle": "Kẻ Thù Hoàng Gia Của Tôi",
+            "koTitle": "마이 로열 네메시스",
+            "type": "Phim bộ (Series)",
+            "year": 2026,
+            "sortKey": "2026-05-08",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Shin Seo-ri / Kang Dan-shim",
+            "netflix": "yes",
+            "netflixNote": "Có phát hành trực tuyến đầy đủ trên Netflix.",
+            "network": "SBS & Netflix",
+            "episodes": "14 tập",
+            "schedule": "08/05/2026 – 20/06/2026 (T6 & T7, 21:50 KST)",
+            "genre": "Hài lãng mạn, Xuyên không, Giả tưởng",
+            "director": "SBS Drama",
+            "coStars": "Heo Nam-jun, Jang Seung-jo, Kim Min-seok",
+            "summary": "Ác nữ thời Joseon xuyên không tới Seoul hiện đại."
+      },
+      {
+            "id": "ljy-nice-to-not-meet-you",
+            "actressId": "lim-ji-yeon",
+            "title": "Nice to Not Meet You",
+            "viTitle": "Rất Hân Hạnh Không Gặp Lại",
+            "koTitle": "얄미운 사랑",
+            "type": "Phim bộ (Series)",
+            "year": 2025,
+            "sortKey": "2025-11-03",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Wi Jeong-sin",
+            "netflix": "no",
+            "netflixNote": "Không có Netflix — phát hành trên Amazon Prime Video.",
+            "network": "tvN & Prime Video",
+            "episodes": "16 tập (~62 phút/tập)",
+            "schedule": "Khởi chiếu 03/11/2025 (T2 & T3, 20:50 KST)",
+            "genre": "Hài lãng mạn",
+            "director": "Kim Ga-ram • Jung Yeo-rang",
+            "coStars": "Lee Jung-jae, Kim Ji-hoon, Seo Ji-hye",
+            "summary": "Oan gia giữa nữ phóng viên giải trí và nam tài tử gạo cội."
+      },
+      {
+            "id": "ljy-tale-of-lady-ok",
+            "actressId": "lim-ji-yeon",
+            "title": "The Tale of Lady Ok",
+            "viTitle": "Giai Thoại Phu Nhân Ok",
+            "koTitle": "옥씨부인전",
+            "type": "Phim bộ (Series)",
+            "year": 2024,
+            "sortKey": "2024-12-01",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Goo-deok / Ok Tae-young",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trên Netflix Việt Nam.",
+            "network": "JTBC & Netflix",
+            "episodes": "Phim bộ giới hạn",
+            "schedule": "Tháng 12/2024 – đầu 2025",
+            "genre": "Cổ trang, Lãng mạn, Pháp đình",
+            "director": "Jin Hyuk • Park Ji-sook",
+            "coStars": "Choo Young-woo, Kim Jae-won",
+            "summary": "Thân phận giả đầy kịch tính của người nữ nô lệ tài trí."
+      },
+      {
+            "id": "ljy-revolver",
+            "actressId": "lim-ji-yeon",
+            "title": "Revolver",
+            "viTitle": "Đả Nữ Báo Thù (Revolver)",
+            "koTitle": "리볼버",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2024,
+            "sortKey": "2024-08-07",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Jung Yoon-sun",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2024",
+            "genre": "Hành động, Tội phạm, Noir",
+            "director": "Oh Seung-uk",
+            "coStars": "Jeon Do-yeon, Ji Chang-wook",
+            "summary": "Giúp Lim Ji Yeon thắng giải Nữ diễn viên phụ xuất sắc nhất tại Baeksang 2025."
+      },
+      {
+            "id": "ljy-killing-vote",
+            "actressId": "lim-ji-yeon",
+            "title": "The Killing Vote",
+            "viTitle": "Lá Phiếu Tử Hình",
+            "koTitle": "국민사형투표",
+            "type": "Phim bộ (Series)",
+            "year": 2023,
+            "sortKey": "2023-08-10",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Joo Hyeon (trung úy cảnh sát)",
+            "netflix": "no",
+            "netflixNote": "Phát hành trên Amazon Prime Video (không có Netflix).",
+            "network": "SBS & Prime Video",
+            "episodes": "12 tập",
+            "schedule": "Tháng 08 – 11/2023",
+            "genre": "Tội phạm, Giật gân, Bí ẩn",
+            "director": "Park Shin-woo",
+            "coStars": "Park Hae-jin, Park Sung-woong",
+            "summary": "Điều tra kẻ bí ẩn tổ chức bỏ phiếu tử hình trực tuyến."
+      },
+      {
+            "id": "ljy-lies-hidden-garden",
+            "actressId": "lim-ji-yeon",
+            "title": "Lies Hidden in My Garden",
+            "viTitle": "Khu Vườn Dối Trá",
+            "koTitle": "마당이 있는 집",
+            "type": "Phim bộ (Series)",
+            "year": 2023,
+            "sortKey": "2023-06-19",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Chu Sang-eun",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tại một số khu vực.",
+            "network": "ENA / Genie TV & Netflix",
+            "episodes": "8 tập",
+            "schedule": "Tháng 06 – 07/2023",
+            "genre": "Bí ẩn, Tâm lý, Giật gân",
+            "director": "Jung Ji-hyun",
+            "coStars": "Kim Tae-hee",
+            "summary": "Vai nạn nhân bạo hành đầy ám ảnh, giúp cô nhận đề cử Nữ chính Baeksang 2024."
+      },
+      {
+            "id": "ljy-the-glory",
+            "actressId": "lim-ji-yeon",
+            "title": "The Glory (P1 & P2)",
+            "viTitle": "Vinh Quang Trong Thù Hận",
+            "koTitle": "더 글로리",
+            "type": "Phim bộ (Series)",
+            "year": 2022,
+            "sortKey": "2022-12-30",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Park Yeon-jin",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — độc quyền toàn cầu.",
+            "network": "Netflix",
+            "episodes": "16 tập (P1: 8 • P2: 8)",
+            "schedule": "P1: 30/12/2022 • P2: 10/03/2023",
+            "genre": "Báo thù, Tâm lý, Giật gân",
+            "director": "Ahn Gil-ho • Kim Eun-sook",
+            "coStars": "Song Hye-kyo, Lee Do-hyun, Park Sung-hoon",
+            "summary": "Vai ác nữ Park Yeon-jin mang về giải Nữ phụ xuất sắc tại Baeksang & Blue Dragon Series Awards 2023."
+      },
+      {
+            "id": "ljy-money-heist-korea",
+            "actressId": "lim-ji-yeon",
+            "title": "Money Heist: Korea (Part 2)",
+            "viTitle": "Phi Vụ Triệu Đô: Hàn Quốc (Phần 2)",
+            "koTitle": "종이의 집: 공동경제구역",
+            "type": "Phim bộ (Series)",
+            "year": 2022,
+            "sortKey": "2022-12-09",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Seoul",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original.",
+            "network": "Netflix",
+            "episodes": "Phần 2 (6 tập)",
+            "schedule": "Tháng 12/2022",
+            "genre": "Hành động, Tội phạm",
+            "director": "Kim Hong-sun",
+            "coStars": "Yoo Ji-tae, Park Hae-soo, Jeon Jong-seo",
+            "summary": "Nhân vật gốc mới xuất hiện ở phần 2 hỗ trợ băng cướp."
+      },
+      {
+            "id": "ljy-rose-mansion",
+            "actressId": "lim-ji-yeon",
+            "title": "Rose Mansion",
+            "viTitle": "Biệt Thự Hoa Hồng",
+            "koTitle": "장미맨션",
+            "type": "Phim bộ (Series)",
+            "year": 2022,
+            "sortKey": "2022-05-13",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Song Ji-na",
+            "netflix": "no",
+            "netflixNote": "TVING (không có trên Netflix).",
+            "network": "TVING",
+            "episodes": "12 tập",
+            "schedule": "Tháng 05/2022",
+            "genre": "Bí ẩn, Giật gân",
+            "director": "Chang",
+            "coStars": "Yoon Kyun-sang",
+            "summary": "Cuộc điều tra người chị mất tích tại khu chung cư cũ đầy nghi vấn."
+      },
+      {
+            "id": "ljy-spiritwalker",
+            "actressId": "lim-ji-yeon",
+            "title": "Spiritwalker",
+            "viTitle": "Anh Hùng Hành Giả (Thân Xác Du Ký)",
+            "koTitle": "유체이탈자",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2021,
+            "sortKey": "2021-11-24",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Moon Jin-ah",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2021",
+            "genre": "Hành động, Giả tưởng",
+            "director": "Yoon Jae-geun",
+            "coStars": "Yoon Kye-sang, Park Yong-woo",
+            "summary": "Nhận đề cử Nữ diễn viên phụ xuất sắc tại Grand Bell Awards."
+      },
+      {
+            "id": "ljy-welcome-2-life",
+            "actressId": "lim-ji-yeon",
+            "title": "Welcome 2 Life",
+            "viTitle": "Cuộc Đời Thứ 2",
+            "koTitle": "웰컴2라이프",
+            "type": "Phim bộ (Series)",
+            "year": 2019,
+            "sortKey": "2019-08-05",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Ra Si-on",
+            "netflix": "no",
+            "netflixNote": "MBC (không phải Netflix Original).",
+            "network": "MBC",
+            "episodes": "32 tập (35 phút/tập)",
+            "schedule": "Năm 2019",
+            "genre": "Giả tưởng, Pháp luật, Lãng mạn",
+            "director": "Kim Keun-hong",
+            "coStars": "Rain, Kwak Si-yang",
+            "summary": "Thắng giải Nữ chính xuất sắc tại MBC Drama Awards 2019."
+      },
+      {
+            "id": "ljy-tazza-one-eyed-jack",
+            "actressId": "lim-ji-yeon",
+            "title": "Tazza: One Eyed Jack",
+            "viTitle": "Thần Bài: Jack Một Mắt",
+            "koTitle": "타짜: 원 아이드 잭",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2019,
+            "sortKey": "2019-09-11",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Young-mi",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2019",
+            "genre": "Tội phạm, Chính kịch",
+            "director": "Kwon Oh-kwang",
+            "coStars": "Park Jeong-min, Ryu Seung-bum",
+            "summary": "Tác phẩm nổi bật trong thương hiệu điện ảnh Thần Bài."
+      },
+      {
+            "id": "ljy-blow-breeze",
+            "actressId": "lim-ji-yeon",
+            "title": "Blow Breeze",
+            "viTitle": "Ngọn Gió Đời Tôi",
+            "koTitle": "불어라 미풍아",
+            "type": "Phim bộ (Series)",
+            "year": 2016,
+            "sortKey": "2016-08-27",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Kim Mi-poong",
+            "netflix": "no",
+            "netflixNote": "MBC.",
+            "network": "MBC",
+            "episodes": "53 tập",
+            "schedule": "2016 – 2017",
+            "genre": "Gia đình, Lãng mạn",
+            "director": "Yoon Jae-moon",
+            "coStars": "Son Ho-jun",
+            "summary": "Thắng giải Xuất sắc tại MBC Drama Awards 2016."
+      },
+      {
+            "id": "ljy-luck-key",
+            "actressId": "lim-ji-yeon",
+            "title": "Luck Key",
+            "viTitle": "Xin Lỗi Anh Chỉ Là Sát Thủ",
+            "koTitle": "럭키",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2016,
+            "sortKey": "2016-10-13",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Song Eun-joo",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2016",
+            "genre": "Hài, Hành động",
+            "director": "Lee Gae-byok",
+            "coStars": "Yoo Hae-jin, Lee Joon",
+            "summary": "Bom tấn hài phòng vé Hàn Quốc năm 2016."
+      },
+      {
+            "id": "ljy-high-society",
+            "actressId": "lim-ji-yeon",
+            "title": "High Society",
+            "viTitle": "Xã Hội Thượng Lưu",
+            "koTitle": "상류사회",
+            "type": "Phim bộ (Series)",
+            "year": 2015,
+            "sortKey": "2015-06-08",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Lee Ji-yi",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tùy khu vực.",
+            "network": "SBS & Netflix",
+            "episodes": "16 tập",
+            "schedule": "Năm 2015",
+            "genre": "Lãng mạn, Chính kịch",
+            "director": "Choi Hyeong-hun",
+            "coStars": "Uee, Sung Joon, Park Hyung-sik",
+            "summary": "Cặp đôi phụ được yêu thích cực kỳ cùng Park Hyung-sik."
+      },
+      {
+            "id": "ljy-obsessed",
+            "actressId": "lim-ji-yeon",
+            "title": "Obsessed",
+            "viTitle": "Ám Ảnh Ngoại Tình",
+            "koTitle": "인간중독",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2014,
+            "sortKey": "2014-05-14",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Jong Ga-heun",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2014",
+            "genre": "Tâm lý, Lãng mạn, Thời kỳ",
+            "director": "Kim Dae-woo",
+            "coStars": "Song Seung-heon",
+            "summary": "Vai diễn điện ảnh đầu tay giúp cô thắng Nữ diễn viên mới tại Đại Chung 2014."
+      },
+      {
+            "id": "shs-love-oclock",
+            "actressId": "shin-hae-sun",
+            "title": "Love O'Clock",
+            "viTitle": "Tình Yêu 1/24 (tạm dịch)",
+            "koTitle": "24분의 1 로맨스",
+            "type": "Phim bộ (Series)",
+            "year": 2027,
+            "sortKey": "2027-06-15",
+            "status": "upcoming",
+            "statusLabel": "Đang quay • Đã xác nhận",
+            "roleType": "main",
+            "role": "Cha Ju-an",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — xác nhận sản xuất 10/02/2026.",
+            "network": "Netflix",
+            "episodes": "Chưa công bố",
+            "schedule": "Dự kiến phát hành năm 2027",
+            "genre": "Hài lãng mạn, Hoán đổi thân xác",
+            "director": "Han Sul-hee, Hong Bo-hee",
+            "coStars": "Na In-woo, Yoon Kyun-sang, Lee Ju-woo",
+            "summary": "Tái hợp cặp đôi Mr. Queen (Shin Hae Sun & Na In-woo)."
+      },
+      {
+            "id": "shs-dash",
+            "actressId": "shin-hae-sun",
+            "title": "Dash (tên tạm thời)",
+            "viTitle": "Dash — Truy Tìm Sự Thật (tạm dịch)",
+            "koTitle": "대시 (가제)",
+            "type": "Phim bộ (Series)",
+            "year": 2027,
+            "sortKey": "2027-05-01",
+            "status": "upcoming",
+            "statusLabel": "Sắp ra mắt • Đã xác nhận",
+            "roleType": "main",
+            "role": "Min Hwa-young",
+            "netflix": "tbd",
+            "netflixNote": "Chưa công bố OTT quốc tế (SBS công bố 01/06/2026).",
+            "network": "SBS",
+            "episodes": "Chưa công bố",
+            "schedule": "Dự kiến năm 2027",
+            "genre": "Bí ẩn, Giật gân, Lãng mạn",
+            "director": "SBS Drama",
+            "coStars": "Kim Jun-han, Park Bo-kyung",
+            "summary": "Nữ công tố viên điều tra vụ án liên quan trực tiếp đến người chồng của mình."
+      },
+      {
+            "id": "shs-filing-for-love",
+            "actressId": "shin-hae-sun",
+            "title": "Filing for Love",
+            "viTitle": "Kiểm Toán Bí Mật",
+            "koTitle": "은밀한 감사",
+            "type": "Phim bộ (Series)",
+            "year": 2026,
+            "sortKey": "2026-04-25",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Joo In-ah",
+            "netflix": "no",
+            "netflixNote": "Không có Netflix — phát hành trên Prime Video & Viki.",
+            "network": "tvN, Prime Video & Viki",
+            "episodes": "12 tập (~60 phút/tập)",
+            "schedule": "25/04/2026 – 31/05/2026 (T7 & CN, 21:10 KST)",
+            "genre": "Hài công sở, Tâm lý, Lãng mạn",
+            "director": "Lee So-hyun • Yang Hee-seung",
+            "coStars": "Gong Myung, Kim Jae-wook, Hong Hwa-yeon",
+            "summary": "Trưởng phòng kiểm toán cùng nhân viên cũ xử lý những bê bối công sở."
+      },
+      {
+            "id": "shs-art-of-sarah",
+            "actressId": "shin-hae-sun",
+            "title": "The Art of Sarah",
+            "viTitle": "Nghệ Thuật Của Sarah (Quý Cô Doir)",
+            "koTitle": "레이디 두아",
+            "type": "Phim bộ (Series)",
+            "year": 2026,
+            "sortKey": "2026-02-13",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Sarah Kim",
+            "netflix": "yes",
+            "netflixNote": "Netflix Original — độc quyền toàn cầu.",
+            "network": "Netflix",
+            "episodes": "8 tập (39–51 phút/tập)",
+            "schedule": "Phát hành trọn bộ 13/02/2026",
+            "genre": "Bí ẩn, Giật gân",
+            "director": "Kim Jin-min • Chu Song-yeon",
+            "coStars": "Lee Joon-hyuk",
+            "summary": "Giúp Shin Hae Sun thắng Nữ diễn viên xuất sắc tại Blue Dragon Series Awards 2026."
+      },
+      {
+            "id": "shs-dear-hyeri",
+            "actressId": "shin-hae-sun",
+            "title": "Dear Hyeri",
+            "viTitle": "Gửi Hyeri Của Tôi",
+            "koTitle": "나의 해리에게",
+            "type": "Phim bộ (Series)",
+            "year": 2024,
+            "sortKey": "2024-09-23",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Joo Eun-ho / Joo Hye-ri",
+            "netflix": "no",
+            "netflixNote": "ENA / Genie TV / Viki (không phải Netflix Original).",
+            "network": "ENA, Genie TV & Viki",
+            "episodes": "12 tập",
+            "schedule": "Tháng 09 – 10/2024",
+            "genre": "Tâm lý, Lãng mạn",
+            "director": "Jung Ji-hyun",
+            "coStars": "Lee Jin-wook, Kang Hoon, Jo Hye-joo",
+            "summary": "Thử thách hai nhân cách đối lập trong cùng một phát thanh viên."
+      },
+      {
+            "id": "shs-following",
+            "actressId": "shin-hae-sun",
+            "title": "Following",
+            "viTitle": "Cô Ấy Đã Chết",
+            "koTitle": "그녀가 죽었다",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2024,
+            "sortKey": "2024-05-15",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Han So-ra",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Tháng 05/2024",
+            "genre": "Bí ẩn, Giật gân",
+            "director": "Kim Se-hwi",
+            "coStars": "Byun Yo-han, Lee El",
+            "summary": "Cuộc rượt đuổi tâm lý giữa kẻ rình rập và nữ influencer đầy bí mật."
+      },
+      {
+            "id": "shs-welcome-samdalri",
+            "actressId": "shin-hae-sun",
+            "title": "Welcome to Samdal-ri",
+            "viTitle": "Chào Mừng Đến Samdal-ri",
+            "koTitle": "웰컴투 삼달리",
+            "type": "Phim bộ (Series)",
+            "year": 2023,
+            "sortKey": "2023-12-02",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Cho Sam-dal / Cho Eun-hye",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trọn bộ 16 tập trên Netflix.",
+            "network": "JTBC & Netflix",
+            "episodes": "16 tập",
+            "schedule": "02/12/2023 – 21/01/2024",
+            "genre": "Chữa lành, Hài lãng mạn, Đời thường",
+            "director": "Cha Young-hoon",
+            "coStars": "Ji Chang-wook",
+            "summary": "Nữ nhiếp ảnh gia nổi tiếng trở về quê đảo Jeju chữa lành cùng người yêu cũ."
+      },
+      {
+            "id": "shs-brave-citizen",
+            "actressId": "shin-hae-sun",
+            "title": "Brave Citizen",
+            "viTitle": "Cô Giáo Em Là Số 1",
+            "koTitle": "용감한 시민",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2023,
+            "sortKey": "2023-10-25",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "So Shi-min",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Tháng 10/2023",
+            "genre": "Hành động, Hài, Học đường",
+            "director": "Park Jin-pyo",
+            "coStars": "Lee Jun-young",
+            "summary": "Cựu võ sĩ quyền anh trở thành giáo viên hợp đồng trừng trị bạo lực học đường."
+      },
+      {
+            "id": "shs-dont-buy-seller",
+            "actressId": "shin-hae-sun",
+            "title": "Don't Buy the Seller",
+            "viTitle": "Đơn Hàng Từ Sát Nhân",
+            "koTitle": "타겟",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2023,
+            "sortKey": "2023-08-30",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Jang Soo-hyun",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Tháng 08/2023",
+            "genre": "Kinh dị, Giật gân, Tội phạm",
+            "director": "Park Hee-kon",
+            "coStars": "Kim Sung-kyun, Kang Tae-oh",
+            "summary": "Cô gái vô tình trở thành mục tiêu truy sát sau khi mua máy giặt cũ trên mạng."
+      },
+      {
+            "id": "shs-19th-life",
+            "actressId": "shin-hae-sun",
+            "title": "See You in My 19th Life",
+            "viTitle": "Hẹn Gặp Anh Ở Kiếp Thứ 19",
+            "koTitle": "이번 생도 잘 부탁해",
+            "type": "Phim bộ (Series)",
+            "year": 2023,
+            "sortKey": "2023-06-17",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Ban Ji-eum / Yoon Joo-won",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trọn bộ 12 tập trên Netflix.",
+            "network": "tvN & Netflix",
+            "episodes": "12 tập",
+            "schedule": "Tháng 06 – 07/2023",
+            "genre": "Kỳ ảo, Lãng mạn",
+            "director": "Lee Na-jung",
+            "coStars": "Ahn Bo-hyun, Ha Yoon-kyung, Ahn Dong-goo",
+            "summary": "Người phụ nữ nhớ toàn bộ 18 kiếp trước đi tìm lại mối tình định mệnh."
+      },
+      {
+            "id": "shs-mr-queen",
+            "actressId": "shin-hae-sun",
+            "title": "Mr. Queen",
+            "viTitle": "Chàng Hậu",
+            "koTitle": "철인왕후",
+            "type": "Phim bộ (Series)",
+            "year": 2020,
+            "sortKey": "2020-12-12",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "main",
+            "role": "Kim So-yong / Jang Bong-hwan",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trọn bộ 20 tập trên Netflix.",
+            "network": "tvN & Netflix",
+            "episodes": "20 tập",
+            "schedule": "12/2020 – 02/2021",
+            "genre": "Cổ trang, Hài, Xuyên không",
+            "director": "Yoon Sung-sik",
+            "coStars": "Kim Jung-hyun, Bae Jong-ok, Na In-woo",
+            "summary": "Tác phẩm biểu tượng rating kỷ lục tvN giúp tên tuổi Shin Hae Sun bùng nổ toàn cầu."
+      },
+      {
+            "id": "shs-collectors",
+            "actressId": "shin-hae-sun",
+            "title": "Collectors",
+            "viTitle": "Kẻ Săn Mộ",
+            "koTitle": "도굴",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2020,
+            "sortKey": "2020-11-04",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Yoon Se-hee",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2020",
+            "genre": "Hài, Tội phạm, Phiêu lưu",
+            "director": "Park Jung-bae",
+            "coStars": "Lee Je-hoon, Jo Woo-jin",
+            "summary": "Nữ giám tuyển nghệ thuật tinh ranh trong phi vụ săn cổ vật."
+      },
+      {
+            "id": "shs-innocence",
+            "actressId": "shin-hae-sun",
+            "title": "Innocence",
+            "viTitle": "Minh Oan",
+            "koTitle": "결백",
+            "type": "Phim điện ảnh (Movie)",
+            "year": 2020,
+            "sortKey": "2020-06-10",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Ahn Jung-in (luật sư)",
+            "netflix": "no",
+            "netflixNote": "Phim điện ảnh chiếu rạp.",
+            "network": "Chiếu rạp",
+            "episodes": "1 phim điện ảnh",
+            "schedule": "Năm 2020",
+            "genre": "Pháp luật, Bí ẩn, Tâm lý",
+            "director": "Park Sang-hyun",
+            "coStars": "Bae Jong-ok, Huh Joon-ho",
+            "summary": "Vai luật sư bảo vệ mẹ mình giúp cô nhận đề cử Nữ diễn viên mới Baeksang & Rồng Xanh."
+      },
+      {
+            "id": "shs-angels-last-mission",
+            "actressId": "shin-hae-sun",
+            "title": "Angel's Last Mission: Love",
+            "viTitle": "Sứ Mệnh Cuối Cùng Của Thiên Thần",
+            "koTitle": "단, 하나의 사랑",
+            "type": "Phim bộ (Series)",
+            "year": 2019,
+            "sortKey": "2019-05-22",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Lee Yeon-seo (vũ công ba-lê)",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tùy khu vực.",
+            "network": "KBS2 & Netflix",
+            "episodes": "32 tập (35 phút/tập)",
+            "schedule": "Tháng 05 – 07/2019",
+            "genre": "Kỳ ảo, Lãng mạn",
+            "director": "Lee Jung-sub",
+            "coStars": "Kim Myung-soo (L), Lee Dong-gun",
+            "summary": "Thắng giải Nữ chính xuất sắc hàng đầu tại KBS Drama Awards 2019."
+      },
+      {
+            "id": "shs-hymn-of-death",
+            "actressId": "shin-hae-sun",
+            "title": "The Hymn of Death",
+            "viTitle": "Thánh Ca Tử Thần",
+            "koTitle": "사의 찬미",
+            "type": "Phim bộ (Series)",
+            "year": 2018,
+            "sortKey": "2018-11-27",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "main",
+            "role": "Yun Sim-deok",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trên Netflix.",
+            "network": "SBS & Netflix",
+            "episodes": "6 tập ngắn",
+            "schedule": "Tháng 11 – 12/2018",
+            "genre": "Lịch sử, Bi kịch, Lãng mạn",
+            "director": "Park Soo-jin",
+            "coStars": "Lee Jong-suk",
+            "summary": "Câu chuyện có thật đầy xúc động về nữ ca sĩ soprano Yun Sim-deok."
+      },
+      {
+            "id": "shs-still-17",
+            "actressId": "shin-hae-sun",
+            "title": "Still 17",
+            "viTitle": "Vẫn Mãi Tuổi 17",
+            "koTitle": "서른이지만 열일곱입니다",
+            "type": "Phim bộ (Series)",
+            "year": 2018,
+            "sortKey": "2018-07-23",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Woo Seo-ri",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tùy khu vực.",
+            "network": "SBS & Netflix",
+            "episodes": "32 tập (35 phút/tập)",
+            "schedule": "Tháng 07 – 09/2018",
+            "genre": "Hài lãng mạn, Chữa lành",
+            "director": "Jo Soo-won",
+            "coStars": "Yang Se-jong, Ahn Hyo-seop",
+            "summary": "Cô gái 17 tuổi hôn mê 13 năm và tỉnh dậy trong thân xác tuổi 30."
+      },
+      {
+            "id": "shs-my-golden-life",
+            "actressId": "shin-hae-sun",
+            "title": "My Golden Life",
+            "viTitle": "Cuộc Sống Thượng Lưu",
+            "koTitle": "황금빛 내 인생",
+            "type": "Phim bộ (Series)",
+            "year": 2017,
+            "sortKey": "2017-09-02",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Seo Ji-an",
+            "netflix": "no",
+            "netflixNote": "KBS2.",
+            "network": "KBS2",
+            "episodes": "52 tập",
+            "schedule": "2017 – 2018",
+            "genre": "Gia đình, Chính kịch",
+            "director": "Kim Hyung-suk",
+            "coStars": "Park Si-hoo, Lee Tae-hwan",
+            "summary": "Siêu phẩm gia đình vượt mốc rating 45% đưa tên tuổi cô lên hàng sao hạng A."
+      },
+      {
+            "id": "shs-stranger",
+            "actressId": "shin-hae-sun",
+            "title": "Stranger (S1 & S2)",
+            "viTitle": "Khu Rừng Bí Mật",
+            "koTitle": "비밀의 숲",
+            "type": "Phim bộ (Series)",
+            "year": 2017,
+            "sortKey": "2017-06-10",
+            "status": "released",
+            "statusLabel": "Đã phát hành trọn bộ",
+            "roleType": "support",
+            "role": "Young Eun-soo (M1 phụ, M2 khách mời)",
+            "netflix": "yes",
+            "netflixNote": "Có sẵn trên Netflix.",
+            "network": "tvN & Netflix",
+            "episodes": "M1: 16 tập",
+            "schedule": "M1: 2017 • M2 cameo: 2020",
+            "genre": "Pháp luật, Hình sự, Bí ẩn",
+            "director": "Ahn Gil-ho",
+            "coStars": "Cho Seung-woo, Bae Doona, Lee Joon-hyuk",
+            "summary": "Tác phẩm huyền thoại mà cô từng hợp tác với bạn diễn The Art of Sarah (Lee Joon-hyuk)."
+      },
+      {
+            "id": "shs-legend-blue-sea",
+            "actressId": "shin-hae-sun",
+            "title": "The Legend of the Blue Sea",
+            "viTitle": "Huyền Thoại Biển Xanh",
+            "koTitle": "푸른 바다의 전설",
+            "type": "Phim bộ (Series)",
+            "year": 2016,
+            "sortKey": "2016-11-16",
+            "status": "released",
+            "statusLabel": "Đã phát hành",
+            "roleType": "support",
+            "role": "Cha Si-ah",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tùy khu vực.",
+            "network": "SBS & Netflix",
+            "episodes": "20 tập",
+            "schedule": "2016 – 2017",
+            "genre": "Kỳ ảo, Hài lãng mạn",
+            "director": "Jin Hyuk",
+            "coStars": "Jun Ji-hyun, Lee Min-ho",
+            "summary": "Vai nhà nghiên cứu đồ cổ kiêu kỳ yêu thầm nam chính."
+      },
+      {
+            "id": "shs-five-enough",
+            "actressId": "shin-hae-sun",
+            "title": "Five Enough",
+            "viTitle": "Mẹ Muốn Lấy Chồng",
+            "koTitle": "아이가 다섯",
+            "type": "Phim bộ (Series)",
+            "year": 2016,
+            "sortKey": "2016-02-20",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "main",
+            "role": "Lee Yeon-tae",
+            "netflix": "no",
+            "netflixNote": "KBS2.",
+            "network": "KBS2",
+            "episodes": "54 tập",
+            "schedule": "Năm 2016",
+            "genre": "Gia đình, Hài lãng mạn",
+            "director": "Kim Jung-kyu",
+            "coStars": "Sung Hoon",
+            "summary": "Cặp đôi phụ đáng yêu bậc nhất màn ảnh KBS cùng Sung Hoon."
+      },
+      {
+            "id": "shs-she-was-pretty",
+            "actressId": "shin-hae-sun",
+            "title": "She Was Pretty",
+            "viTitle": "Cô Nàng Xinh Đẹp",
+            "koTitle": "그녀는 예뻤다",
+            "type": "Phim bộ (Series)",
+            "year": 2015,
+            "sortKey": "2015-09-16",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "support",
+            "role": "Han Seol",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tùy khu vực.",
+            "network": "MBC & Netflix",
+            "episodes": "16 tập",
+            "schedule": "Năm 2015",
+            "genre": "Hài lãng mạn, Công sở",
+            "director": "Jung Dae-yoon",
+            "coStars": "Hwang Jung-eum, Park Seo-joon, Choi Si-won",
+            "summary": "Nhận đề cử Nữ diễn viên mới tại MBC Drama Awards 2015."
+      },
+      {
+            "id": "shs-oh-my-ghost",
+            "actressId": "shin-hae-sun",
+            "title": "Oh My Ghost",
+            "viTitle": "Ma Nữ Đáng Yêu",
+            "koTitle": "오 나의 귀신님",
+            "type": "Phim bộ (Series)",
+            "year": 2015,
+            "sortKey": "2015-07-03",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "support",
+            "role": "Kang Eun-hee",
+            "netflix": "yes",
+            "netflixNote": "Có trên Netflix tùy khu vực.",
+            "network": "tvN & Netflix",
+            "episodes": "16 tập",
+            "schedule": "Năm 2015",
+            "genre": "Hài lãng mạn, Kỳ ảo",
+            "director": "Yoo Je-won",
+            "coStars": "Park Bo-young, Jo Jung-suk",
+            "summary": "Vai em gái dịu dàng của đầu bếp Sun-woo (Jo Jung-suk)."
+      },
+      {
+            "id": "shs-forever-young",
+            "actressId": "shin-hae-sun",
+            "title": "Forever Young",
+            "viTitle": "Tuổi Thanh Xuân (Hợp tác Việt – Hàn)",
+            "koTitle": "오늘도 청춘",
+            "type": "Phim bộ (Series)",
+            "year": 2014,
+            "sortKey": "2014-12-17",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "support",
+            "role": "Han Mi-so",
+            "netflix": "no",
+            "netflixNote": "Phim hợp tác VTV3 & CJ E&M.",
+            "network": "VTV3 / CJ E&M",
+            "episodes": "36 tập (Mùa 1)",
+            "schedule": "2014 – 2015",
+            "genre": "Thanh xuân, Lãng mạn",
+            "director": "Nguyễn Khải Anh",
+            "coStars": "Nhã Phương, Kang Tae-oh, Hồng Đăng",
+            "summary": "Bộ phim giúp khán giả Việt Nam nhớ mặt Shin Hae Sun từ rất sớm!"
+      },
+      {
+            "id": "shs-school-2013",
+            "actressId": "shin-hae-sun",
+            "title": "School 2013",
+            "viTitle": "Học Đường 2013",
+            "koTitle": "학교 2013",
+            "type": "Phim bộ (Series)",
+            "year": 2012,
+            "sortKey": "2012-12-03",
+            "status": "released",
+            "statusLabel": "Đã phát sóng",
+            "roleType": "support",
+            "role": "Shin Hye-sun (học sinh)",
+            "netflix": "no",
+            "netflixNote": "KBS2.",
+            "network": "KBS2",
+            "episodes": "16 tập",
+            "schedule": "2012 – 2013",
+            "genre": "Học đường, Chính kịch",
+            "director": "Lee Min-hong",
+            "coStars": "Jang Na-ra, Lee Jong-suk, Kim Woo-bin",
+            "summary": "Tác phẩm truyền hình ra mắt (debut) của Shin Hae Sun."
       }
-    ];
+];
 
     const STORAGE_KEY_ACTRESSES = 'bluereel_actresses_v1';
-    const STORAGE_KEY_FILMS = 'bluereel_films_v1';
+    const STORAGE_KEY_FILMS = 'bluereel_films_v3';
     const STORAGE_KEY_BOOKMARKS = 'bluereel_bookmarks_v1';
     const STORAGE_KEY_WATCHED = 'bluereel_watched_v1';
+    const STORAGE_KEY_WATCH_STATUS = 'bluereel_watch_status_v1';
     const STORAGE_KEY_LOGS = 'bluereel_scan_logs_v1';
 
     function safeLoad(key, fallback) {
@@ -795,7 +2080,14 @@
       actresses: safeLoad(STORAGE_KEY_ACTRESSES, INITIAL_ACTRESSES),
       films: safeLoad(STORAGE_KEY_FILMS, INITIAL_FILMS),
       bookmarks: safeLoad(STORAGE_KEY_BOOKMARKS, ['gyj-moving-s2', 'ljy-alike', 'shs-love-oclock']),
-      watched: safeLoad(STORAGE_KEY_WATCHED, []),
+      watchStatus: (() => {
+        const saved = safeLoad(STORAGE_KEY_WATCH_STATUS, null);
+        if (saved && typeof saved === 'object') return saved;
+        const legacy = safeLoad(STORAGE_KEY_WATCHED, []);
+        const map = {};
+        if (Array.isArray(legacy)) legacy.forEach(id => { map[id] = 'watched'; });
+        return map;
+      })(),
       scanLogs: safeLoad(STORAGE_KEY_LOGS, [
         {
           time: '28/12/2026 16:05',
@@ -810,6 +2102,7 @@
       statusFilter: 'all',
       netflixFilter: 'all',
       watchedFilter: 'all',
+      roleFilter: 'all',
       bookmarkOnly: false,
       sortBy: 'newest',
       isScanning: false
@@ -836,6 +2129,51 @@
       return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-50 text-slate-700 border border-sky-100"><i data-lucide="play-circle" class="w-3 h-3"></i>${escapeHtml(label)}</span>`;
     }
 
+    function roleBadgeHtml(roleType) {
+      if (roleType === 'main') {
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-200"><i data-lucide="star" class="w-3 h-3"></i>Vai chính</span>';
+      }
+      if (roleType === 'cameo') {
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200"><i data-lucide="sparkles" class="w-3 h-3"></i>Khách mời</span>';
+      }
+      return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200"><i data-lucide="user" class="w-3 h-3"></i>Vai phụ</span>';
+    }
+
+    const WATCH_STATUS_META = {
+      unwatched: { label: 'Chưa coi', badge: 'bg-slate-50 text-slate-600 border-slate-200', select: 'bg-white text-slate-700 border-slate-200', icon: 'circle' },
+      watched: { label: 'Đã coi', badge: 'bg-teal-50 text-teal-700 border-teal-200', select: 'bg-teal-50 text-teal-700 border-teal-300', icon: 'check-circle-2' },
+      skip: { label: 'Không coi', badge: 'bg-rose-50 text-rose-700 border-rose-200', select: 'bg-rose-50 text-rose-700 border-rose-200', icon: 'ban' },
+      unavailable: { label: 'Không có phim', badge: 'bg-amber-50 text-amber-800 border-amber-200', select: 'bg-amber-50 text-amber-800 border-amber-200', icon: 'film' }
+    };
+
+    function getWatchStatus(id) {
+      return state.watchStatus[id] || 'unwatched';
+    }
+
+    function setWatchStatus(id, status) {
+      if (status === 'unwatched') {
+        delete state.watchStatus[id];
+      } else {
+        state.watchStatus[id] = status;
+      }
+      safeSave(STORAGE_KEY_WATCH_STATUS, state.watchStatus);
+      const meta = WATCH_STATUS_META[status] || WATCH_STATUS_META.unwatched;
+      showToast(`Đã cập nhật: ${meta.label}`);
+      renderAll();
+    }
+
+    function watchBadgeHtml(status) {
+      if (status === 'unwatched') return '';
+      const meta = WATCH_STATUS_META[status] || WATCH_STATUS_META.unwatched;
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${meta.badge}"><i data-lucide="${meta.icon}" class="w-3 h-3"></i>${meta.label}</span>`;
+    }
+
+    function roleRank(roleType) {
+      if (roleType === 'main') return 0;
+      if (roleType === 'support') return 1;
+      return 2; // cameo pushed to the very bottom
+    }
+
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -854,7 +2192,7 @@
       const total = state.films.length;
       const upcoming = state.films.filter(f => f.status === 'upcoming').length;
       const onNetflix = state.films.filter(f => f.netflix === 'yes').length;
-      const watchedCount = state.films.filter(f => state.watched.includes(f.id)).length;
+      const watchedCount = state.films.filter(f => getWatchStatus(f.id) === 'watched').length;
       const actressCount = state.actresses.length;
 
       const items = [
@@ -902,22 +2240,28 @@
         if (state.actressFilter !== 'all' && f.actressId !== state.actressFilter) return false;
         if (state.statusFilter !== 'all' && f.status !== state.statusFilter) return false;
         if (state.netflixFilter !== 'all' && f.netflix !== state.netflixFilter) return false;
-        if (state.watchedFilter === 'watched' && !state.watched.includes(f.id)) return false;
-        if (state.watchedFilter === 'unwatched' && state.watched.includes(f.id)) return false;
+        if (state.watchedFilter !== 'all' && getWatchStatus(f.id) !== state.watchedFilter) return false;
+        if (state.roleFilter !== 'all' && f.roleType !== state.roleFilter) return false;
         if (state.bookmarkOnly && !state.bookmarks.includes(f.id)) return false;
         if (q) {
           const actress = getActressById(f.actressId);
-          const hay = [f.title, f.koTitle, f.role, f.genre, f.coStars, f.network, actress.name, actress.koName].join(' ').toLowerCase();
+          const hay = [f.title, f.viTitle, f.koTitle, f.role, f.roleType, f.genre, f.coStars, f.network, actress.name, actress.koName].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
       if (state.sortBy === 'newest') {
-        list.sort((a, b) => (b.sortKey || '').localeCompare(a.sortKey || ''));
+        list.sort((a, b) => {
+          const r = roleRank(a.roleType) - roleRank(b.roleType);
+          if (r !== 0) return r;
+          return (b.sortKey || '').localeCompare(a.sortKey || '');
+        });
       } else if (state.sortBy === 'upcoming') {
         list.sort((a, b) => {
           if (a.status !== b.status) return a.status === 'upcoming' ? -1 : 1;
+          const r = roleRank(a.roleType) - roleRank(b.roleType);
+          if (r !== 0) return r;
           return (b.sortKey || '').localeCompare(a.sortKey || '');
         });
       } else if (state.sortBy === 'title') {
@@ -930,7 +2274,7 @@
       const films = getFilteredFilms();
       document.getElementById('resultCount').textContent = `Hiển thị ${films.length} / ${state.films.length} dự án phim`;
 
-      const hasFilter = state.search || state.actressFilter !== 'all' || state.statusFilter !== 'all' || state.netflixFilter !== 'all' || state.watchedFilter !== 'all' || state.bookmarkOnly;
+      const hasFilter = state.search || state.actressFilter !== 'all' || state.statusFilter !== 'all' || state.netflixFilter !== 'all' || state.watchedFilter !== 'all' || state.roleFilter !== 'all' || state.bookmarkOnly;
       document.getElementById('resetFiltersBtn').classList.toggle('hidden', !hasFilter);
 
       const grid = document.getElementById('filmGrid');
@@ -950,9 +2294,11 @@
       grid.innerHTML = films.map(f => {
         const actress = getActressById(f.actressId);
         const bookmarked = state.bookmarks.includes(f.id);
-        const isWatched = state.watched.includes(f.id);
+        const wStatus = getWatchStatus(f.id);
+        const wMeta = WATCH_STATUS_META[wStatus] || WATCH_STATUS_META.unwatched;
+        const cardRing = wStatus === 'watched' ? 'ring-1 ring-teal-300/80 border-teal-200' : (wStatus === 'skip' ? 'opacity-80 border-rose-200' : (wStatus === 'unavailable' ? 'border-amber-200' : ''));
         return `
-          <article class="drama-card glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 cursor-pointer ${isWatched ? 'ring-1 ring-teal-300/80 border-teal-200' : ''}" data-film-id="${escapeHtml(f.id)}">
+          <article class="drama-card glass-card rounded-3xl p-5 flex flex-col justify-between gap-4 cursor-pointer ${cardRing}" data-film-id="${escapeHtml(f.id)}">
             <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -965,10 +2311,12 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" class="watched-btn inline-flex items-center gap-1 px-2 py-2 rounded-xl border ${isWatched ? 'bg-teal-50 border-teal-300 text-teal-700' : 'bg-white border-slate-200 text-slate-400 hover:text-teal-600 hover:border-teal-200'} transition" data-watched-id="${escapeHtml(f.id)}" title="${isWatched ? 'Bỏ tích đã coi' : 'Đánh dấu đã coi'}" aria-label="${isWatched ? 'Bỏ tích đã coi' : 'Đánh dấu đã coi'}">
-                    <i data-lucide="${isWatched ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
-                    <span class="text-[11px] font-semibold hidden sm:inline">${isWatched ? 'Đã coi' : 'Coi'}</span>
-                  </button>
+                  <select class="watch-status-select px-2 py-1.5 rounded-xl border text-[11px] font-semibold focus:outline-none cursor-pointer transition ${wMeta.select}" data-status-id="${escapeHtml(f.id)}" aria-label="Trạng thái xem">
+                    <option value="unwatched" ${wStatus === 'unwatched' ? 'selected' : ''}>Chưa coi</option>
+                    <option value="watched" ${wStatus === 'watched' ? 'selected' : ''}>Đã coi</option>
+                    <option value="skip" ${wStatus === 'skip' ? 'selected' : ''}>Không coi</option>
+                    <option value="unavailable" ${wStatus === 'unavailable' ? 'selected' : ''}>Không có phim</option>
+                  </select>
                   <button type="button" class="bookmark-btn p-2 rounded-xl border ${bookmarked ? 'bg-blue-50 border-blue-200 text-blue-600' : 'bg-white border-slate-200 text-slate-400 hover:text-blue-600'} transition shrink-0" data-bookmark-id="${escapeHtml(f.id)}" title="Lưu phim" aria-label="Lưu phim">
                     <i data-lucide="bookmark" class="w-4 h-4 ${bookmarked ? 'fill-blue-600' : ''}"></i>
                   </button>
@@ -977,13 +2325,15 @@
 
               <div>
                 <h3 class="text-lg font-bold text-slate-900 leading-snug">${escapeHtml(f.title)}</h3>
-                <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(f.koTitle || '')}</p>
+                ${f.viTitle ? `<p class="text-xs font-semibold text-blue-700 mt-0.5">${escapeHtml(f.viTitle)}</p>` : ''}
+                <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(f.koTitle || '')}</p>
               </div>
 
               <div class="flex flex-wrap gap-1.5">
+                ${roleBadgeHtml(f.roleType)}
                 ${statusBadgeHtml(f.status, f.statusLabel)}
                 ${netflixBadgeHtml(f.netflix)}
-                ${isWatched ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200"><i data-lucide="check" class="w-3 h-3"></i>Đã coi</span>' : ''}
+                ${watchBadgeHtml(wStatus)}
               </div>
 
               <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${escapeHtml(f.summary)}</p>
@@ -1005,16 +2355,16 @@
 
       grid.querySelectorAll('.drama-card').forEach(card => {
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.bookmark-btn') || e.target.closest('.watched-btn')) return;
+          if (e.target.closest('.bookmark-btn') || e.target.closest('.watch-status-select')) return;
           openFilmModal(card.dataset.filmId);
         });
       });
 
-      grid.querySelectorAll('.watched-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
+      grid.querySelectorAll('.watch-status-select').forEach(sel => {
+        sel.addEventListener('click', (e) => e.stopPropagation());
+        sel.addEventListener('change', (e) => {
           e.stopPropagation();
-          const id = btn.dataset.watchedId;
-          toggleWatchedFilm(id);
+          setWatchStatus(sel.dataset.statusId, e.target.value);
         });
       });
 
@@ -1050,19 +2400,27 @@
     function renderActressesTab() {
       const container = document.getElementById('actressCardsGrid');
       container.innerHTML = state.actresses.map(a => {
-        const myFilms = state.films.filter(f => f.actressId === a.id);
+        const myFilms = state.films
+          .filter(f => f.actressId === a.id)
+          .sort((x, y) => {
+            const r = roleRank(x.roleType) - roleRank(y.roleType);
+            if (r !== 0) return r;
+            return (y.sortKey || '').localeCompare(x.sortKey || '');
+          });
         const upcomingCount = myFilms.filter(f => f.status === 'upcoming').length;
         const netflixCount = myFilms.filter(f => f.netflix === 'yes').length;
-        const watchedCount = myFilms.filter(f => state.watched.includes(f.id)).length;
+        const watchedCount = myFilms.filter(f => getWatchStatus(f.id) === 'watched').length;
 
         const filmRows = myFilms.length
           ? myFilms.map(f => {
-              const isWatched = state.watched.includes(f.id);
+              const ws = getWatchStatus(f.id);
+              const wLabel = ws === 'unwatched' ? '' : (WATCH_STATUS_META[ws] ? WATCH_STATUS_META[ws].label : '');
+              const wCls = ws === 'watched' ? 'bg-teal-100 text-teal-700' : (ws === 'skip' ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800');
               return `
-              <button type="button" class="w-full text-left flex items-center justify-between gap-3 p-3 rounded-2xl bg-sky-50/70 hover:bg-blue-50 border ${isWatched ? 'border-teal-200' : 'border-blue-100/80'} transition actress-film-row" data-film-id="${escapeHtml(f.id)}">
+              <button type="button" class="w-full text-left flex items-center justify-between gap-3 p-3 rounded-2xl bg-sky-50/70 hover:bg-blue-50 border ${ws === 'watched' ? 'border-teal-200' : 'border-blue-100/80'} transition actress-film-row" data-film-id="${escapeHtml(f.id)}">
                 <div class="min-w-0">
-                  <div class="text-sm font-semibold text-slate-800 truncate flex items-center gap-1.5">${escapeHtml(f.title)}${isWatched ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-teal-100 text-teal-700 shrink-0">✓ Đã coi</span>' : ''}</div>
-                  <div class="text-[11px] text-slate-500 truncate">${escapeHtml(f.year)} • ${escapeHtml(f.network)}</div>
+                  <div class="text-sm font-semibold text-slate-800 truncate flex items-center gap-1.5">${escapeHtml(f.title)}${wLabel ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full ${wCls} shrink-0">${wLabel}</span>` : ''}</div>
+                  <div class="text-[11px] text-slate-500 truncate">${escapeHtml(f.viTitle || '')} • ${escapeHtml(f.year)} • ${f.roleType === 'main' ? 'Vai chính' : f.roleType === 'cameo' ? 'Khách mời' : 'Vai phụ'}</div>
                 </div>
                 <div class="shrink-0">${netflixBadgeHtml(f.netflix)}</div>
               </button>
@@ -1122,7 +2480,7 @@
                 <div class="text-xs font-bold text-blue-700">${escapeHtml(actress.name)} • ${escapeHtml(f.network)}</div>
                 ${netflixBadgeHtml(f.netflix)}
               </div>
-              <div class="text-sm sm:text-base font-bold text-slate-900 mt-1 flex flex-wrap items-center gap-2">${escapeHtml(f.title)}${state.watched.includes(f.id) ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700">✓ Đã coi</span>' : ''}</div>
+              <div class="text-sm sm:text-base font-bold text-slate-900 mt-1 flex flex-wrap items-center gap-2">${escapeHtml(f.title)}${watchBadgeHtml(getWatchStatus(f.id))}</div>
               <div class="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
                 <i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-500 shrink-0"></i>
                 ${escapeHtml(f.schedule)}
@@ -1173,7 +2531,7 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
       if (!f) return;
       const actress = getActressById(f.actressId);
       const bookmarked = state.bookmarks.includes(f.id);
-      const isWatched = state.watched.includes(f.id);
+      const wStatus = getWatchStatus(f.id);
 
       document.getElementById('filmModalBody').innerHTML = `
         <div class="space-y-5">
@@ -1184,11 +2542,13 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
             <div>
               <div class="text-xs font-bold text-blue-700">${escapeHtml(actress.name)} ${actress.koName ? `(${escapeHtml(actress.koName)})` : ''}</div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">${escapeHtml(f.title)}</h2>
-              <div class="text-xs text-slate-400">${escapeHtml(f.koTitle || '')}</div>
+              ${f.viTitle ? `<div class="text-sm font-semibold text-blue-700 mt-0.5">Tên tiếng Việt: ${escapeHtml(f.viTitle)}</div>` : ''}
+              <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(f.koTitle || '')}</div>
             </div>
           </div>
 
           <div class="flex flex-wrap gap-2">
+            ${roleBadgeHtml(f.roleType)}
             ${statusBadgeHtml(f.status, f.statusLabel)}
             ${netflixBadgeHtml(f.netflix)}
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">${escapeHtml(f.type)}</span>
@@ -1208,7 +2568,7 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
               <div class="font-semibold text-slate-800 mt-1">${escapeHtml(f.network)} • ${escapeHtml(f.episodes)}</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-blue-100">
-              <div class="text-[11px] font-semibold text-slate-400 uppercase">Vai diễn</div>
+              <div class="text-[11px] font-semibold text-slate-400 uppercase">Vai diễn (${f.roleType === 'main' ? 'Vai chính' : f.roleType === 'cameo' ? 'Khách mời' : 'Vai phụ'})</div>
               <div class="font-semibold text-slate-800 mt-1">${escapeHtml(f.role)}</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-sky-50/70 border border-blue-100">
@@ -1223,22 +2583,30 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
             <p><strong>Nội dung tóm tắt:</strong> ${escapeHtml(f.summary)}</p>
           </div>
 
-          <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-blue-100">
-            <button id="modalWatchedBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border ${isWatched ? 'bg-teal-50 border-teal-300 text-teal-700' : 'bg-white border-teal-200 text-slate-700'} text-sm font-semibold hover:bg-teal-50 transition">
-              <i data-lucide="${isWatched ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
-              ${isWatched ? 'Đã coi phim này' : 'Đánh dấu đã coi'}
-            </button>
-            <button id="modalBookmarkBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border ${bookmarked ? 'bg-blue-50 border-blue-300 text-blue-700' : 'bg-white border-blue-200 text-slate-700'} text-sm font-semibold hover:bg-blue-50 transition">
-              <i data-lucide="bookmark" class="w-4 h-4 ${bookmarked ? 'fill-blue-600' : ''}"></i>
-              ${bookmarked ? 'Đã lưu theo dõi' : 'Lưu vào yêu thích'}
-            </button>
+          <div class="pt-3 border-t border-blue-100 space-y-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 mr-1">Trạng thái xem:</span>
+              ${['watched', 'unwatched', 'skip', 'unavailable'].map(st => {
+                const m = WATCH_STATUS_META[st];
+                const active = wStatus === st;
+                return `<button type="button" data-modal-watch="${st}" class="modal-watch-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition ${active ? m.select + ' ring-2 ring-blue-300' : 'bg-white text-slate-600 border-slate-200 hover:bg-sky-50'}"><i data-lucide="${m.icon}" class="w-3.5 h-3.5"></i>${m.label}</button>`;
+              }).join('')}
+            </div>
+            <div class="flex justify-end">
+              <button id="modalBookmarkBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border ${bookmarked ? 'bg-blue-50 border-blue-300 text-blue-700' : 'bg-white border-blue-200 text-slate-700'} text-sm font-semibold hover:bg-blue-50 transition">
+                <i data-lucide="bookmark" class="w-4 h-4 ${bookmarked ? 'fill-blue-600' : ''}"></i>
+                ${bookmarked ? 'Đã lưu theo dõi' : 'Lưu vào yêu thích'}
+              </button>
+            </div>
           </div>
         </div>
       `;
 
-      document.getElementById('modalWatchedBtn').addEventListener('click', () => {
-        toggleWatchedFilm(f.id);
-        openFilmModal(f.id);
+      document.querySelectorAll('.modal-watch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setWatchStatus(f.id, btn.dataset.modalWatch);
+          openFilmModal(f.id);
+        });
       });
 
       document.getElementById('modalBookmarkBtn').addEventListener('click', () => {
@@ -1334,6 +2702,7 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
       document.querySelectorAll('.status-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.status === state.statusFilter));
       document.querySelectorAll('.netflix-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.netflix === state.netflixFilter));
       document.querySelectorAll('.watched-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.watched === state.watchedFilter));
+      document.querySelectorAll('.role-pill').forEach(btn => btn.classList.toggle('active', btn.dataset.role === state.roleFilter));
       document.getElementById('bookmarkOnlyBtn').classList.toggle('active', state.bookmarkOnly);
       lucide.createIcons();
     }
@@ -1381,12 +2750,20 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
       });
     });
 
+    document.querySelectorAll('.role-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.roleFilter = btn.dataset.role;
+        renderAll();
+      });
+    });
+
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
       state.search = '';
       state.actressFilter = 'all';
       state.statusFilter = 'all';
       state.netflixFilter = 'all';
       state.watchedFilter = 'all';
+      state.roleFilter = 'all';
       state.bookmarkOnly = false;
       document.getElementById('searchInput').value = '';
       renderAll();
@@ -1440,7 +2817,7 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const payload = JSON.stringify({ actresses: state.actresses, films: state.films, watched: state.watched, bookmarks: state.bookmarks }, null, 2);
+      const payload = JSON.stringify({ actresses: state.actresses, films: state.films, watchStatus: state.watchStatus, bookmarks: state.bookmarks }, null, 2);
       const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1461,9 +2838,14 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
           if (Array.isArray(parsed.actresses) && Array.isArray(parsed.films)) {
             state.actresses = parsed.actresses;
             state.films = parsed.films;
-            if (Array.isArray(parsed.watched)) {
-              state.watched = parsed.watched;
-              safeSave(STORAGE_KEY_WATCHED, state.watched);
+            if (parsed.watchStatus && typeof parsed.watchStatus === 'object') {
+              state.watchStatus = parsed.watchStatus;
+              safeSave(STORAGE_KEY_WATCH_STATUS, state.watchStatus);
+            } else if (Array.isArray(parsed.watched)) {
+              const map = {};
+              parsed.watched.forEach(id => { map[id] = 'watched'; });
+              state.watchStatus = map;
+              safeSave(STORAGE_KEY_WATCH_STATUS, state.watchStatus);
             }
             if (Array.isArray(parsed.bookmarks)) {
               state.bookmarks = parsed.bookmarks;
@@ -1484,7 +2866,34 @@ Nếu có thay đổi so với hôm qua, hãy trả về đúng định dạng J
       e.target.value = '';
     });
 
+    async function syncDailyNewsFromGitHub() {
+      try {
+        const res = await fetch('./daily_news.json', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.updated_at && Array.isArray(data.news) && data.news.length) {
+          const summary = `Bot GitHub (${data.updated_at}) tìm thấy ${data.news.length} mục tin mới: ` +
+            data.news.slice(0, 3).map(n => `${n.actress || ''} - ${n.title || ''}`).join('; ');
+          const exists = state.scanLogs.some(l => l.summary === summary);
+          if (!exists) {
+            state.scanLogs.unshift({
+              time: data.updated_at + ' (GitHub Bot)',
+              model: 'GitHub Actions • Gemini 2.5 Pro',
+              status: 'success',
+              summary
+            });
+            safeSave(STORAGE_KEY_LOGS, state.scanLogs);
+          }
+          renderAiHub();
+          lucide.createIcons();
+        }
+      } catch (e) {
+        // Bỏ qua khi xem trước cục bộ chưa có daily_news.json
+      }
+    }
+
     renderAll();
+    syncDailyNewsFromGitHub();
   </script>
 </body>
 </html>
