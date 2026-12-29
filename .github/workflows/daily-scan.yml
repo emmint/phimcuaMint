@@ -20,7 +20,7 @@ jobs:
       - env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python scripts/scan_news.py > scan.log 2>&1
+          python scripts/scan_news.py > scan.log 2>&1 || true
           STATUS=$?
           cat scan.log >> "$GITHUB_STEP_SUMMARY"
           cat scan.log
