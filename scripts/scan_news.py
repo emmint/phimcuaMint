@@ -15,6 +15,8 @@ ACTRESSES = [
     "Go Min Si (고민시)",
     "Lim Ji Yeon (임지연)",
     "Shin Hae Sun (신혜선)",
+    "Lee Do-hyun (이도현)",
+    "Kim Seon-ho (김선호)",
 ]
 
 today = datetime.now().strftime("%d/%m/%Y")
