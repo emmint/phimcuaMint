@@ -1,4 +1,65 @@
 {
   "updated_at": "2026-12-29",
-  "news": []
+  "news": [
+    {
+      "actress": "Go Youn Jung",
+      "title": "Can This Love Be Translated?",
+      "viTitle": "Chuyện Tình Này Có Thể Dịch Được Không?",
+      "roleType": "main",
+      "status": "Hậu kỳ / Chờ phát sóng",
+      "schedule": "Dự kiến phát sóng 2025-2026",
+      "netflix": "yes",
+      "note": "Đóng cặp cùng Kim Seon-ho; kịch bản bởi bộ đôi biên kịch Hong Sisters."
+    },
+    {
+      "actress": "Kim Seon-ho",
+      "title": "Can This Love Be Translated?",
+      "viTitle": "Chuyện Tình Này Có Thể Dịch Được Không?",
+      "roleType": "main",
+      "status": "Hậu kỳ / Chờ phát sóng",
+      "schedule": "Dự kiến phát sóng 2025-2026",
+      "netflix": "yes",
+      "note": "Vào vai Joo Ho-jin, phiên dịch viên đa ngôn ngữ tài năng của ngôi sao quốc tế."
+    },
+    {
+      "actress": "Go Youn Jung",
+      "title": "A Life of a Resident That Will Be Wise Someday",
+      "viTitle": "Cuộc Sống Của Bác Sĩ Nội Trú",
+      "roleType": "main",
+      "status": "Hoàn tất sản xuất / Chờ xếp lịch phát sóng",
+      "schedule": "TBD",
+      "netflix": "tbd",
+      "note": "Ngoại truyện của 'Hospital Playlist', đài tvN tiếp tục theo dõi thời điểm thích hợp để phát sóng."
+    },
+    {
+      "actress": "Lim Ji Yeon",
+      "title": "The Tale of Lady Ok",
+      "viTitle": "Ngọc Thị Phu Nhân Truyện",
+      "roleType": "main",
+      "status": "Đang phát sóng / Hậu kỳ hoàn tất",
+      "schedule": "Cuối tuần JTBC",
+      "netflix": "no",
+      "note": "Vào vai Ok Tae-young, tác phẩm cổ trang ghi nhận phản hồi tích cực về diễn xuất."
+    },
+    {
+      "actress": "Lee Do-hyun",
+      "title": "Dự án truyền hình mới (Chưa công bố tên chính thức)",
+      "viTitle": "Chưa có tên tiếng Việt",
+      "roleType": "main",
+      "status": "In talks (Đang thảo luận kịch bản)",
+      "schedule": "TBD",
+      "netflix": "tbd",
+      "note": "Các nhà sản xuất tích cực gửi lời mời tham gia các dự án trọng điểm sau khi hoàn tất nghĩa vụ quân sự."
+    },
+    {
+      "actress": "Go Min Si",
+      "title": "Dự án điện ảnh mới",
+      "viTitle": "Chưa có tên tiếng Việt",
+      "roleType": "main",
+      "status": "In talks (Đang cân nhắc)",
+      "schedule": "TBD",
+      "netflix": "tbd",
+      "note": "Xem xét kịch bản sau thành công của loạt phim 'The Frog' và 'Sweet Home'."
+    }
+  ]
 }
